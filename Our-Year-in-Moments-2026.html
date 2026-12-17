@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Our year in moments</title>
-<meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as month cards, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that changes with each photo section, and a voice note and fireworks after she says yes, a live countdown to midnight and a playful yes-or-no question where the No button runs away and Yes grows. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
+<meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as polaroids with a handwritten note, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that starts when the moments begin and changes when she says yes, and a voice note and fireworks after she says yes, a letter she opens, a live countdown to midnight and a playful yes-or-no question where the No button runs away and she taps Yes several times to fill a heart. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
@@ -103,6 +103,8 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .hero .chips { margin-bottom: var(--s-4); }
 .together .stats { grid-template-columns: repeat(3, 1fr); }
 .together .stat b { color: var(--deep); }
+.together .stat--wide { grid-column: 1 / -1; }
+.together .stat--wide b { font-size: clamp(2rem, 10vw, 2.8rem); }
 .since { text-align: center; font-family: var(--hand); font-size: 1.35rem; color: var(--deep); margin: var(--s-1) 0 var(--s-6); }
 
 /* ---------- 6. Timeline ---------- */
@@ -117,20 +119,12 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .memory__line { margin: 0; color: var(--muted); }
 .memory .btn--ghost { margin-top: var(--s-3); }
 
-.keepsake:hover { transform: rotate(0deg) scale(1.01); }
-.keepsake.is-bumped { animation: bump var(--dur-base) var(--ease); }
-.keepsake {
-  position: relative; display: grid; justify-items: center; align-content: center; min-height: 9.5rem; padding: var(--s-4) var(--s-3);
-  border-radius: var(--r-lg); cursor: pointer; max-width: 100%; color: var(--frame-ink);
-  background: linear-gradient(145deg, var(--a), var(--b)); box-shadow: var(--shadow);
-  transform: rotate(var(--tilt, 0deg)); transition: transform var(--dur-base) var(--ease);
-}
-.keepsake::after { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(53, 32, 79, 0.3); border-radius: calc(var(--r-lg) - 6px); pointer-events: none; }
-.keepsake__month { font-family: var(--display); font-style: italic; font-size: clamp(2.6rem, 13vw, 3.6rem); line-height: 1; }
-.keepsake__year { font-family: var(--hand); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
-.keepsake__heart { margin-top: var(--s-1); font-size: 1.4rem; color: var(--deep); }
-.polaroid__photo { width: 100%; aspect-ratio: 4 / 5; max-height: 40vh; max-height: 40svh; border-radius: 3px; overflow: hidden; position: relative; background: var(--card); max-width: 100%; }
+.polaroid__photo { width: 100%; aspect-ratio: 4 / 5; max-height: 52vh; max-height: 52svh; border-radius: 3px; overflow: hidden; position: relative; background: var(--card); max-width: 100%; }
 .polaroid__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.note-art { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-2); padding: var(--s-4) var(--s-3); text-align: center; color: var(--frame-ink); }
+.note-art::before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(53, 32, 79, 0.3); border-radius: 3px; pointer-events: none; }
+.note-art__text { margin: 0; font-family: var(--hand); font-weight: 500; font-size: clamp(1.7rem, 7.5vw, 2.2rem); line-height: 1.15; text-wrap: balance; }
+.note-art__heart { font-size: 1.4rem; color: var(--deep); }
 .love { position: absolute; top: -10px; right: -6px; display: inline-flex; align-items: center; gap: 0.3rem; background: var(--deep); color: #fff; font-size: 0.85rem; font-weight: 700; border-radius: var(--r-pill); padding: 0.15rem 0.65rem; box-shadow: 0 4px 14px rgba(53, 32, 79, 0.3); transform: scale(0); transition: transform var(--dur-fast) var(--ease); }
 .love.is-on { transform: scale(1); }
 
@@ -147,6 +141,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .stack__hint.is-gone { opacity: 0; }
 .stack__deck { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; touch-action: pan-y; cursor: grab; border-radius: var(--r-lg); -webkit-user-select: none; user-select: none; }
 .stack__deck.is-dragging { cursor: grabbing; }
+.stack__deck.is-single { cursor: pointer; }
 .stack__deck.is-bumped { animation: pop var(--dur-base) var(--ease); }
 .stack__deck .love { z-index: 20; }
 .stack__card {
@@ -204,11 +199,37 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .voice__time { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- 9. Finale ---------- */
+/* ---------- letter ---------- */
+.letter { margin: var(--s-7) 0 var(--s-6); text-align: center; }
+.letter__open { display: grid; justify-items: center; gap: var(--s-2); width: 100%; max-width: 20rem; margin: var(--s-4) auto 0; padding: var(--s-5) var(--s-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--deep); font: inherit; cursor: pointer; box-shadow: var(--shadow); transition: transform var(--dur-fast) var(--ease), opacity var(--dur-base) var(--ease); }
+.letter__open:active { transform: scale(0.97); }
+.letter__env { width: 5.5rem; height: auto; }
+.letter__env .flap { fill: var(--light); stroke: var(--purple); stroke-width: 1.2; stroke-linejoin: round; transform-origin: 32px 12px; transition: transform var(--dur-slow) var(--ease); }
+.letter__env .body { fill: #fff; stroke: var(--purple); stroke-width: 1.2; stroke-linejoin: round; }
+.letter__env .seal { fill: var(--deep); }
+.letter__label { font-family: var(--hand); font-size: 1.7rem; line-height: 1; }
+.letter__tap { font-size: 0.85rem; color: var(--muted); }
+.letter.is-open .letter__open { display: none; }
+.letter__paper { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-slow) var(--ease); }
+.letter.is-open .letter__paper { grid-template-rows: 1fr; }
+.letter__inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s var(--dur-slow); }
+.letter.is-open .letter__inner { visibility: visible; transition-delay: 0s; }
+.letter__sheet { margin-top: var(--s-4); padding: var(--s-5) var(--s-4); background: var(--frame); border-radius: var(--r-md); box-shadow: var(--shadow); text-align: left; border: 1px solid var(--line); }
+.letter__sheet p { margin: 0 0 var(--s-3); font-family: var(--hand); font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.28; color: var(--ink); opacity: 0; transform: translateY(8px); }
+.letter.is-open .letter__sheet p { opacity: 1; transform: none; transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.45s); }
+.letter__sheet .letter__sign { margin: var(--s-4) 0 0; text-align: right; color: var(--deep); }
 .finale { text-align: center; padding-block: var(--s-3) var(--s-6); }
 .finale .note { color: var(--muted); font-size: 0.9rem; margin: 0; }
 .finale .stats { grid-template-columns: repeat(4, 1fr); margin: var(--s-4) 0 var(--s-6); }
 .ask { color: var(--deep); font-family: var(--display); font-size: clamp(2.4rem, 11vw, 3.6rem); line-height: 1.04; margin: 0 0 var(--s-4); text-wrap: balance; }
 .ask em { color: var(--purple); }
+.fill { display: grid; justify-items: center; gap: var(--s-1); margin: 0 0 var(--s-2); }
+.fill__heart { width: 5.5rem; height: 5.5rem; overflow: visible; }
+.fill__outline { fill: var(--panel); stroke: var(--purple); stroke-width: 1.2; stroke-linejoin: round; }
+.fill__level { fill: var(--purple); }
+.fill__heart.is-pulse { animation: beat 0.45s var(--ease); }
+.fill__hint { margin: 0; font-size: 0.95rem; color: var(--muted); min-height: 1.4em; }
+@keyframes beat { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .arena { position: relative; height: 12rem; max-width: 100%; }
 .arena .btn { position: absolute; left: 50%; transform: translateX(-50%); }
 .arena .yes { top: 1.2rem; font-size: 1.15rem; transform: translateX(-50%) scale(var(--grow, 1)); transition: transform var(--dur-base) var(--ease); }
@@ -234,7 +255,6 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .footer__note { margin: 0; font-size: 0.9rem; color: var(--light); }
 
 /* ---------- 10. Motion ---------- */
-@keyframes bump { 40% { transform: rotate(var(--tilt, 0deg)) scale(1.04); } }
 @keyframes pop { 40% { transform: scale(1.025); } }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(155, 114, 207, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(155, 114, 207, 0); } }
 @keyframes nudge {
@@ -245,9 +265,9 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .memory, .secret, .no, .yes, .keepsake, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
+  .letter__open, .letter__paper, .letter__sheet p, .letter__env .flap, .memory, .secret, .no, .yes, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
   .memory.is-pending { opacity: 1; transform: none; }
-  .answer.is-shown, .keepsake.is-bumped, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring { animation: none; }
+  .answer.is-shown, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring, .fill__heart.is-pulse { animation: none; }
 }
 </style>
 
@@ -260,8 +280,9 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 <main>
   <header class="hero">
     <p class="eyebrow" id="eyebrow">2026 &rarr; 2027</p>
-    <h1>Our year in <em>moments</em></h1>
-    <p class="lede">A year of small things I never want to forget, and one question waiting at the very end.</p>
+    <h1>Our year in <em>moments</em>🤍</h1>
+    <p class="lede">Namba Love panna aaramichadhukku aprem, Nambalooda 1st new year idhu, I want to share the moments i enjoyed, cherished and loved with you nu thonuchi , so here it is . kadaisila oru question irukku marakaama answer pannirunga, porumiyaa paarunga
+</p>
     <ul class="chips" id="facts"></ul>
     <button class="btn btn--primary" id="begin" type="button">Begin our story</button>
   </header>
@@ -271,6 +292,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
       <div class="stat"><b id="cDays">0</b><span>days</span></div>
       <div class="stat"><b id="cWeeks">0</b><span>weeks</span></div>
       <div class="stat"><b id="cHours">0</b><span>hours</span></div>
+      <div class="stat stat--wide"><b id="cSecs">0</b><span>seconds, and counting</span></div>
     </div>
     <p class="since" id="since"></p>
   </section>
@@ -280,6 +302,21 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
     <h2>The moments that stayed</h2>
     <p class="sub">Swipe through the photos, tap one to send a heart, and tap "the part I didn't say" to read what I kept to myself.</p>
     <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="letter" id="letter" hidden aria-labelledby="letterTitle">
+    <p class="eyebrow">For the year ahead</p>
+    <h2 id="letterTitle">A letter for you</h2>
+    <button class="letter__open" id="letterOpen" type="button" aria-expanded="false" aria-controls="letterPaper">
+      <svg class="letter__env" viewBox="0 0 64 48" aria-hidden="true">
+        <rect class="body" x="2" y="10" width="60" height="36" rx="4"/>
+        <path class="flap" d="M2 12 L32 32 L62 12 L58 8 L6 8 Z"/>
+        <path class="seal" d="M32 36.5l-2.2-2c-2.7-2.4-4.3-3.9-4.3-5.7 0-1.5 1.1-2.6 2.6-2.6.9 0 1.7.4 2.2 1 .5-.6 1.3-1 2.2-1 1.5 0 2.6 1.1 2.6 2.6 0 1.8-1.6 3.3-4.3 5.7z" transform="translate(0 -1)"/>
+      </svg>
+      <span class="letter__label">Open when you are ready</span>
+      <span class="letter__tap">Tap to open</span>
+    </button>
+    <div class="letter__paper" id="letterPaper"><div class="letter__inner"><div class="letter__sheet" id="letterSheet"></div></div></div>
   </section>
 
   <section class="finale">
@@ -293,6 +330,14 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
       <div class="stat"><b id="kS">0</b><span>sec</span></div>
     </div>
     <p class="ask">Will you be my <em>2027</em>?</p>
+    <div class="fill" id="fill">
+      <svg class="fill__heart" id="fillHeart" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="fillClip"><rect id="fillRect" x="0" y="24" width="24" height="0"/></clipPath></defs>
+        <path class="fill__outline" id="fillOutline" d=""/>
+        <path class="fill__level" id="fillLevel" d="" clip-path="url(#fillClip)"/>
+      </svg>
+      <p class="fill__hint" id="fillHint" aria-live="polite">Tap Yes to fill the heart</p>
+    </div>
     <div class="arena" id="arena">
       <button class="btn btn--primary yes" id="yes" type="button">Yes</button>
       <button class="btn no" id="no" type="button">No</button>
@@ -311,8 +356,6 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
           <span class="voice__time" id="voiceTime">0:00</span>
         </div>
       </div>
-      <ul class="chips" id="recap"></ul>
-      <button class="btn btn--ghost" id="again" type="button">Read it again from the start</button>
       <div class="sig" id="sig"></div>
     </div>
   </section>
@@ -342,41 +385,80 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 const CONFIG = {
   herName: "",                 // her name, shown in the opening line (leave empty to skip)
   myName: "",                  // your name, shown at the very end
-  togetherSince: "2026-02-14", // example date: replace with the day you got together (YYYY-MM-DD)
+  togetherSince: "2026-05-07", // example date: replace with the day you got together (YYYY-MM-DD)
   finalMessage: "Happy New Year, my love. This is just the beginning.",
-  // Music: leave a path as "" to play nothing. Put mp3 files in an audio folder, for example "audio/intro.mp3".
+  // Music: leave a path as "" to play nothing. Put mp3 files in an audio folder, for example "audio/story.mp3".
   music: {
-    intro: "",                 // plays from the start, until the first photo section
+    story: "",                 // starts when she scrolls into the moments, and keeps playing
+    yes: "",                   // replaces the story song the moment she taps Yes
     volume: 0.5                // 0 is silent, 1 is full
   },
   voiceNote: "",               // a voice note she can play after she says yes, for example "audio/voice-note.mp3"
+  // A letter about how you will take care of her. Leave paragraphs empty ([]) to hide the whole section. These lines are examples.
+  letter: {
+    paragraphs: [
+      "I do not have big promises. I have small ones I plan to keep every single day.",
+      "When you are tired, I will make it lighter. When you are sad, I will sit with you before I try to fix anything.",
+      "I will listen first, be patient when it is hard, and make you laugh on the days you forgot how.",
+      "I want to grow with you, not just alongside you. Let us learn, try and get better together in 2027."
+    ],
+    signoff: "Always yours"       // your name is added after it, if you set myName
+  },
+  yesTaps: 6,                  // how many taps on Yes fill the heart before the celebration
   noLabels: ["No", "Are you sure?", "Really?", "Try again", "Too slow", "Just say yes", "Okay, yes"],
   memories: [
     // photos is optional. Each photo has its own text: what you want to say about it.
-    // music is optional too: a song that fades in when that photo section comes into view.
-    // Leave photos out and the moment shows as a month card. src: paste a data: URI, or leave "" to show a placeholder.
+    // Leave photos out and the moment shows as one polaroid with your one-line note written on it. The swipe hint shows on the first moment only. src: paste a data: URI, or leave "" to show a placeholder.
     // These photos and notes are examples.
-    { month: "January",   short: "Jan", title: "The first hello",        line: "A small moment that quietly changed everything.",        secret: "I replayed it all night and could not stop smiling." },
-    { month: "March",     short: "Mar", title: "Our first long walk",    line: "No plan, no destination, hours that felt like minutes.", secret: "I did not want that walk to end." },
+    { month: "January",   short: "Jan", title: "The first hello",        line: "A small moment that quietly changed everything.",        secret: "I replayed it all night and could not stop smiling.",
+      photos: [
+        { src: "photos/img-01.jpg", text: "I replayed it all night and could not stop smiling." },
+        { src: "", text: "The first time you laughed at my joke, I forgot what I was saying." },
+        { src: "", text: "I did not know it yet, but everything was about to change." }
+      ] },
+    { month: "March",     short: "Mar", title: "Our first long walk",    line: "No plan, no destination, hours that felt like minutes.", secret: "I did not want that walk to end.",
+      photos: [
+        { src: "", text: "We walked with no plan and no destination." },
+        { src: "", text: "Hours passed like minutes, and I never checked the time." },
+        { src: "", text: "I did not want that walk to end." }
+      ] },
     { month: "April",     short: "Apr", title: "A day just for us",      line: "Good food, bad jokes, and your laugh.",                  secret: "That is when I knew you were my favourite person.",
-      music: "",   // for example "audio/april.mp3"
       photos: [
         { src: "", text: "We had no plan, and that was the plan." },
         { src: "", text: "I was supposed to be reading the menu. I was looking at you." },
         { src: "", text: "If I could only keep one photo from this year, it would be this one." }
       ] },
-    { month: "June",      short: "Jun", title: "The rainy evening",      line: "We got soaked and neither of us cared.",                 secret: "I would take a hundred rainy evenings like that." },
-    { month: "July",      short: "Jul", title: "Your birthday",          line: "I wanted one day to feel as special as you are.",        secret: "I was more nervous about your smile than anything." },
+    { month: "June",      short: "Jun", title: "The rainy evening",      line: "We got soaked and neither of us cared.",                 secret: "I would take a hundred rainy evenings like that.",
+      photos: [
+        { src: "", text: "The sky opened up and neither of us ran." },
+        { src: "", text: "We were soaked, and you were still laughing." },
+        { src: "", text: "I would take a hundred rainy evenings like this." }
+      ] },
+    { month: "July",      short: "Jul", title: "Your birthday",          line: "I wanted one day to feel as special as you are.",        secret: "I was more nervous about your smile than anything.",
+      photos: [
+        { src: "", text: "I planned this day for weeks, and I was still nervous." },
+        { src: "", text: "Your smile when you saw it was worth every minute." },
+        { src: "", text: "I wanted one day to feel as special as you are." }
+      ] },
     { month: "September", short: "Sep", title: "The trip we talk about", line: "Somewhere new, with you beside me.",                     secret: "Home is wherever you are.",
-      music: "",   // for example "audio/april.mp3"
       photos: [
         { src: "", text: "I packed the bag a week early because I was too excited." },
         { src: "", text: "You said the view was nothing special, then took twenty photos." },
         { src: "", text: "Lost, hungry and laughing. My favourite version of us." },
         { src: "", text: "Wherever we go next, I want to go with you." }
       ] },
-    { month: "October",   short: "Oct", title: "An ordinary night",      line: "Nothing happened, and it was perfect.",                  secret: "The ordinary days with you are my favourites." },
-    { month: "December",  short: "Dec", title: "Right now",              line: "A year older, and I still get excited when you text.",   secret: "Thank you for every single day of this year." }
+    { month: "October",   short: "Oct", title: "An ordinary night",      line: "Nothing happened, and it was perfect.",                  secret: "The ordinary days with you are my favourites.",
+      photos: [
+        { src: "", text: "Nothing happened, and it was perfect." },
+        { src: "", text: "Takeaway, bad TV, and you next to me." },
+        { src: "", text: "The ordinary days with you are my favourites." }
+      ] },
+    { month: "December",  short: "Dec", title: "Right now",              line: "A year older, and I still get excited when you text.",   secret: "Thank you for every single day of this year.",
+      photos: [
+        { src: "", text: "A year older, and I still get excited when you text." },
+        { src: "", text: "Look how far we have come in one year." },
+        { src: "", text: "Thank you for every single day of it." }
+      ] }
   ],
 };
 /* ===== END EDIT BLOCK ===== */
@@ -536,10 +618,19 @@ const CONFIG = {
     $("facts").innerHTML = `<li>${CONFIG.memories.length} moments</li><li>1 question</li>`;
     $("begin").addEventListener("click", () => { Music.start(); $("story").scrollIntoView({ behavior: scrollBehavior, block: "start" }); });
     const since = new Date(`${CONFIG.togetherSince}T00:00:00`);
-    const ms = Math.max(0, Date.now() - since.getTime());
-    $("cDays").textContent = Math.floor(ms / 864e5).toLocaleString();
-    $("cWeeks").textContent = Math.floor(ms / 6048e5).toLocaleString();
-    $("cHours").textContent = Math.floor(ms / 36e5).toLocaleString();
+    const tick = () => {
+      const t = Math.max(0, Date.now() - since.getTime());
+      $("cDays").textContent = Math.floor(t / 864e5).toLocaleString();
+      $("cWeeks").textContent = Math.floor(t / 6048e5).toLocaleString();
+      $("cHours").textContent = Math.floor(t / 36e5).toLocaleString();
+      $("cSecs").textContent = Math.floor(t / 1000).toLocaleString();
+    };
+    tick();
+    let timer = setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", () => {
+      clearInterval(timer);
+      if (!document.hidden) { tick(); timer = setInterval(tick, 1000); }
+    });
     try { $("since").textContent = `together since ${since.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`; } catch (e) { /* locale unavailable */ }
   })();
 
@@ -555,11 +646,15 @@ const CONFIG = {
 
     const photoMarkup = (ph, m, i, k) => {
       if (ph.src) { return `<img alt="${esc(ph.alt || `${m.title}, photo ${k + 1}`)}" src="${esc(ph.src)}" draggable="false">`; }
+      if (ph.quote) {
+        const [qa, qb] = TONES[i % TONES.length];
+        return `<div class="note-art" style="background:linear-gradient(145deg,${qa},${qb})"><p class="note-art__text">${esc(ph.quote)}</p><svg class="icon note-art__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></div>`;
+      }
       const [a, b] = TONES[(i + k) % TONES.length];
       return `<div class="placeholder" style="background:linear-gradient(145deg,${a},${b})">your photo<br>${k + 1}</div>`;
     };
 
-    const stackMarkup = (m, i, photos) => {
+    const stackMarkup = (m, i, photos, noPhoto) => {
       const n = photos.length, multi = n > 1;
       const slides = photos.map((ph, k) => `
         <div class="stack__card" style="--rot:${ROT[k % ROT.length]}">
@@ -577,8 +672,8 @@ const CONFIG = {
           </div>`
         : "";
       return `<div class="stack">
-        ${multi ? `<p class="stack__hint" aria-hidden="true">← swipe the photos →</p>` : ""}
-        <div class="stack__deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photos from ${esc(m.title)}">${slides}${loveBadge}</div>
+        ${multi && i === 0 ? `<p class="stack__hint" aria-hidden="true">← swipe the photos →</p>` : ""}
+        <div class="stack__deck${multi ? "" : " is-single"}" tabindex="0" role="group"${multi ? ' aria-roledescription="carousel"' : ""} aria-label="${noPhoto ? `Moment: ${esc(m.title)}` : `Photos from ${esc(m.title)}`}">${slides}${loveBadge}</div>
         ${bar}<span class="sr" aria-live="polite" data-live></span>
       </div>`;
     };
@@ -709,22 +804,17 @@ const CONFIG = {
     };
 
     const create = (m, i) => {
-      const photos = photosOf(m), el = document.createElement("li");
+      const real = photosOf(m), noPhoto = !real.length, el = document.createElement("li");
+      /* a moment with no photo gets the same polaroid, with its one-line note written on it */
+      const photos = noPhoto ? [{ src: "", quote: m.line }] : real;
       el.className = "memory";
-      if (photos.length && m.music) { el.dataset.music = m.music; }
-      const [ka, kb] = TONES[i % TONES.length];
-      const heading = `<h3>${esc(m.title)}</h3><p class="memory__line">${esc(m.line)}</p>`;
+      const heading = `<h3>${esc(m.title)}</h3>${noPhoto ? "" : `<p class="memory__line">${esc(m.line)}</p>`}`;
       const tail = `
         <button class="btn btn--ghost" type="button" aria-expanded="false">The part I didn’t say</button>
         <div class="secret"><div class="secret__body"><p class="secret__text">
           <span class="sr">${esc(m.secret)}</span><span class="secret__typed" aria-hidden="true"></span><span class="secret__ghost" aria-hidden="true">${esc(m.secret)}</span>
         </p></div></div>`;
-      el.innerHTML = photos.length
-        ? `<p class="memory__month">${esc(m.month)}</p>${heading}${stackMarkup(m, i, photos)}${tail}`
-        : `<div class="keepsake heartable" role="button" tabindex="0" style="--tilt:${i % 2 ? 1.3 : -1.3}deg;--a:${ka};--b:${kb}">
-            <span class="keepsake__month">${esc(m.month)}</span><span class="keepsake__year">2026</span>
-            <svg class="icon keepsake__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg>${loveBadge}
-          </div>${heading}${tail}`;
+      el.innerHTML = `<p class="memory__month">${esc(m.month)}</p>${heading}${stackMarkup(m, i, photos, noPhoto)}${tail}`;
 
       /* secret note */
       const toggle = el.querySelector(".btn--ghost"), typed = el.querySelector(".secret__typed"), ghost = el.querySelector(".secret__ghost");
@@ -735,17 +825,8 @@ const CONFIG = {
         if (open && !revealed) { revealed = true; typeOut(typed, ghost, m.secret); Hearts.sparkle(toggle); }
       });
 
-      /* photos swipe; month cards take a tap */
-      if (photos.length) {
-        wireStack(el, photos, makeHeart(el.querySelector(".stack__deck"), el.querySelector(".love")));
-      } else {
-        const card = el.querySelector(".heartable"), send = makeHeart(card, el.querySelector(".love"));
-        card.setAttribute("aria-label", `Send a heart for ${m.title}`);
-        card.addEventListener("click", (e) => send(e.clientX, e.clientY));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = card.getBoundingClientRect(); send(r.left + r.width / 2, r.top + r.height / 2); }
-        });
-      }
+      /* photos swipe; a single card takes a tap */
+      wireStack(el, photos, makeHeart(el.querySelector(".stack__deck"), el.querySelector(".love")));
       return el;
     };
 
@@ -763,15 +844,28 @@ const CONFIG = {
     return { list, cards };
   })();
 
+  /* ---------- letter ---------- */
+  (() => {
+    const box = $("letter"), L = CONFIG.letter || {}, paras = (L.paragraphs || []).filter(Boolean);
+    if (!paras.length) { return; }
+    box.hidden = false;
+    const sign = [L.signoff, CONFIG.myName].filter(Boolean).join(", ");
+    $("letterSheet").innerHTML = paras.map((t, k) => `<p style="--i:${k}">${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign" style="--i:${paras.length}">${esc(sign)}</p>` : "");
+    $("letterOpen").addEventListener("click", () => {
+      $("letterOpen").setAttribute("aria-expanded", "true"); box.classList.add("is-open");
+      Hearts.sparkle($("letterOpen")); buzz(20);
+      setTimeout(() => $("letterSheet").scrollIntoView({ behavior: scrollBehavior, block: "nearest" }), 150);
+    });
+  })();
+
   /* ---------- music ---------- */
   /* Browsers only allow sound after a tap, so it starts on her first tap (the Begin button, the music button, or anywhere).
-     The song changes when a new photo section comes into view, and fades between songs. */
+     Silent at the top. The story song starts when she scrolls into the moments; the yes song replaces it when she taps Yes. */
   const Music = (() => {
-    const cfg = CONFIG.music || {}, intro = cfg.intro || "", level = typeof cfg.volume === "number" ? cfg.volume : 0.5;
-    const sections = [...document.querySelectorAll(".memory[data-music]")];
-    const has = Boolean(intro) || sections.length > 0;
-    const btn = $("music"), tracks = new Map();
-    let ctx = null, master = null, started = false, muted = false, current = null, wanted = intro, ducked = false;
+    const cfg = CONFIG.music || {}, storySong = cfg.story || "", yesSong = cfg.yes || "", level = typeof cfg.volume === "number" ? cfg.volume : 0.5;
+    const has = Boolean(storySong || yesSong);
+    const btn = $("music"), tracks = new Map(), storyEl = $("story");
+    let ctx = null, master = null, started = false, muted = false, current = null, wanted = "", ducked = false, reached = false, said = false;
 
     const ensureContext = () => {
       if (ctx) { return true; }
@@ -829,13 +923,15 @@ const CONFIG = {
         if (t) { setLevel(t, 0, 0.5); setTimeout(() => { if (muted) { t.el.pause(); } }, 600); }
       } else { play(wanted); }
     };
-    /* the song for whichever photo section she has scrolled to, or the opening song above them */
+    /* nothing above the moments; the story song once she reaches them (and it keeps going); the yes song after Yes */
+    const choose = () => (said && yesSong ? yesSong : (reached || said) ? storySong : "");
     const update = () => {
       if (!has) { return; }
-      let src = intro; const line = window.innerHeight * 0.55;
-      for (const el of sections) { if (el.getBoundingClientRect().top < line) { src = el.dataset.music; } }
+      if (!reached && storyEl.getBoundingClientRect().top < window.innerHeight * 0.55) { reached = true; }
+      const src = choose();
       if (src !== wanted) { wanted = src; play(wanted); }
     };
+    const yes = () => { said = true; update(); };
     /* the voice note turns the music down while it plays */
     const duck = (on) => { ducked = on; const t = current ? tracks.get(current) : null; if (t) { setLevel(t, target(), 0.6); } };
 
@@ -850,7 +946,7 @@ const CONFIG = {
         if (document.hidden) { ctx.suspend(); } else if (started && !muted) { ctx.resume(); }
       });
     }
-    return { start, update, duck };
+    return { start, update, duck, yes };
   })();
 
   /* ---------- voice note ---------- */
@@ -966,21 +1062,47 @@ const CONFIG = {
       no.style.transform = "none"; no.style.left = `${px}px`; no.style.top = `${py}px`;
     };
 
+    const fillRect = $("fillRect"), heartEl = $("fillHeart"), hint = $("fillHint");
+    $("fillOutline").setAttribute("d", HEART); $("fillLevel").setAttribute("d", HEART);
+    const taps = Math.max(2, Number(CONFIG.yesTaps) || 6);
+    const cheers = ["Again, a little more", "Keep going", "More love", "Almost there", "One more, my love"];
+    let filled = 0, shown = 0;
+    const setFill = (to) => {
+      const from = shown; shown = to;
+      if (reduce) { fillRect.setAttribute("y", 24 * (1 - to)); fillRect.setAttribute("height", 24 * to); return; }
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 380), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+        fillRect.setAttribute("y", 24 * (1 - v)); fillRect.setAttribute("height", 24 * v);
+        if (k < 1) { requestAnimationFrame(step); }
+      };
+      requestAnimationFrame(step);
+    };
+    const fillStep = () => {
+      if (arena.hidden) { return; }
+      filled++;
+      setFill(Math.min(1, filled / taps));
+      heartEl.classList.remove("is-pulse"); void heartEl.getBoundingClientRect(); heartEl.classList.add("is-pulse");
+      const r = yes.getBoundingClientRect(); Hearts.burst(r.left + r.width / 2, r.top + r.height / 2, 5, 2);
+      buzz(15);
+      if (filled >= taps) { setTimeout(answer, 450); return; }
+      hint.textContent = cheers[Math.min(cheers.length - 1, Math.floor((filled / taps) * cheers.length))];
+    };
+
     const answer = () => {
-      arena.hidden = true;
+      if (arena.hidden) { return; }
+      arena.hidden = true; $("fill").hidden = true;
       $("answerText").textContent = CONFIG.finalMessage;
-      $("recap").innerHTML = `<li>${Timeline.cards.length} moments</li><li>1 yes</li>`;
       if (CONFIG.myName) { $("sig").textContent = `Forever yours, ${CONFIG.myName}`; }
       $("answer").classList.add("is-shown");
       $("answer").scrollIntoView({ behavior: scrollBehavior, block: "center" });
-      Hearts.celebrate(); Show.finale(); Voice.show(); buzz([30, 40, 30]);
+      Hearts.celebrate(); Show.finale(); Music.yes(); Voice.show(); buzz([30, 40, 30]);
     };
 
     no.addEventListener("pointerdown", (e) => { if (!reduce && dodges < last) { e.preventDefault(); dodge(); } });
     no.addEventListener("mouseenter", () => { if (!reduce) { dodge(); } });
     no.addEventListener("click", () => { if (dodges < last) { dodge(); } else { answer(); } });
-    yes.addEventListener("click", answer);
-    $("again").addEventListener("click", () => window.scrollTo({ top: 0, behavior: scrollBehavior }));
+    yes.addEventListener("click", fillStep);
   })();
 
   /* ---------- scroll: one rAF-throttled handler ---------- */
@@ -1000,4 +1122,5 @@ const CONFIG = {
   })();
 })();
 </script>
+
 </html>
