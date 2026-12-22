@@ -95,12 +95,26 @@ h2 { font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.04; margin-bottom: var
 .stat span { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
+/* ---------- 4b. Password gate ---------- */
+.gate__form { display: grid; gap: var(--s-2); width: 100%; max-width: 22rem; justify-items: stretch; }
+.gate__form[hidden] { display: none; }
+.gate__input { width: 100%; min-height: 54px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--frame); color: var(--ink); font: inherit; font-size: 1.1rem; text-align: left; letter-spacing: 0.04em; }
+.gate__input:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; border-color: var(--purple); }
+.gate__msg { margin: 0; min-height: 1.5em; text-align: left; padding-left: var(--s-2); color: var(--deep); font-family: var(--hand); font-size: 1.35rem; line-height: 1.2; }
+.gate__form.is-wrong { animation: shake 0.45s var(--ease); }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+
 /* ---------- 5. Hero and counter ---------- */
+/* Before she taps Begin only the opening screen shows. Everything else appears, and the music starts, when she taps it. */
+body:not(.is-begun) main > :not(.hero), body:not(.is-begun) .footer, body:not(.is-begun) .pill, body:not(.is-begun) .music { display: none !important; }
+body:not(.is-begun) .hero { min-height: 88vh; min-height: 88svh; display: grid; align-content: center; justify-items: start; padding-block: var(--s-6); }
+body.is-begun main > :not(.hero) { animation: rise 0.9s var(--ease) both; }
 .hero { padding-block: 4.5rem var(--s-5); }
 h1 { font-size: clamp(3.2rem, 16vw, 5.6rem); line-height: 0.96; margin-bottom: var(--s-3); }
 h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90deg, var(--deep), var(--purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .lede { color: var(--muted); max-width: 26rem; margin: 0 0 var(--s-4); font-size: 1.05rem; }
 .hero .chips { margin-bottom: var(--s-4); }
+.together { scroll-margin-top: 4.5rem; }
 .together .stats { grid-template-columns: repeat(3, 1fr); }
 .together .stat b { color: var(--deep); }
 .together .stat--wide { grid-column: 1 / -1; }
@@ -108,14 +122,13 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .since { text-align: center; font-family: var(--hand); font-size: 1.35rem; color: var(--deep); margin: var(--s-1) 0 var(--s-6); }
 
 /* ---------- 6. Timeline ---------- */
-.timeline { position: relative; display: grid; gap: 3.25rem; padding: 0 0 0 1.9rem; margin: 0 0 var(--s-7); list-style: none; }
+.timeline { position: relative; display: grid; gap: 3.25rem; padding: 0 0 0 1.9rem; margin: 0 0 var(--s-7) 0.7rem; list-style: none; }
 .timeline::before { content: ""; position: absolute; left: 5px; top: 0.5rem; bottom: 0.5rem; width: 2px; background: linear-gradient(var(--light), var(--purple), var(--light)); opacity: 0.5; border-radius: 2px; }
 .memory { position: relative; min-width: 0; scroll-margin-top: 4rem; transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
 .memory.is-pending { opacity: 0; transform: translateY(28px); }
-.memory::before { content: ""; position: absolute; left: -1.9rem; top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--purple); transition: background var(--dur-base), box-shadow var(--dur-base); }
+.memory::before { content: ""; position: absolute; left: -1.9rem; top: 0.6rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--purple); transition: background var(--dur-base), box-shadow var(--dur-base); }
 .memory.is-active::before { background: var(--purple); box-shadow: 0 0 0 5px rgba(155, 114, 207, 0.22), 0 0 16px rgba(155, 114, 207, 0.55); }
-.memory__month { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--deep); margin: 0 0 var(--s-2); }
-.memory h3 { font-size: 1.8rem; line-height: 1.08; margin: var(--s-3) 0 0.35rem; }
+.memory h3 { font-size: 1.8rem; line-height: 1.08; margin: 0 0 0.35rem; }
 .memory__line { margin: 0; color: var(--muted); }
 .memory .btn--ghost { margin-top: var(--s-3); }
 
@@ -267,7 +280,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
   html { scroll-behavior: auto; }
   .letter__open, .letter__paper, .letter__sheet p, .letter__env .flap, .memory, .secret, .no, .yes, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
   .memory.is-pending { opacity: 1; transform: none; }
-  .answer.is-shown, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring, .fill__heart.is-pulse { animation: none; }
+  body.is-begun main > :not(.hero), .gate__form.is-wrong, .answer.is-shown, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring, .fill__heart.is-pulse { animation: none; }
 }
 </style>
 
@@ -283,8 +296,13 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
     <h1>Our year in <em>moments</em>🤍</h1>
     <p class="lede">Namba Love panna aaramichadhukku aprem, Nambalooda 1st new year idhu, I want to share the moments i enjoyed, cherished and loved with you nu thonuchi , so here it is . kadaisila oru question irukku marakaama answer pannirunga, porumiyaa paarunga
 </p>
-    <ul class="chips" id="facts"></ul>
-    <button class="btn btn--primary" id="begin" type="button">Begin our story</button>
+    <!-- <ul class="chips" id="facts"></ul> -->
+    <form class="gate__form" id="beginForm" autocomplete="off">
+      <label class="sr" for="gateInput">Password</label>
+      <input class="gate__input" id="gateInput" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type the password" enterkeyhint="go">
+      <button class="btn btn--primary" id="begin" type="submit">Begin our story</button>
+      <p class="gate__msg" id="gateMsg" aria-live="polite"></p>
+    </form>
   </header>
 
   <section class="together" aria-label="Time together">
@@ -383,13 +401,16 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 <script>
 /* ===== EDIT THIS BLOCK ===== */
 const CONFIG = {
-  herName: "",                 // her name, shown in the opening line (leave empty to skip)
+  autoScroll: false,           // true makes the page scroll a little by itself when she first swipes a photo stack. Leave false to keep the page still.
+  password: "04092003",        // she types this on the first screen to begin. Leave "" for a plain Begin button. Capital letters do not matter.
+  passwordHint: "",            // optional clue, shown after 2 wrong tries, for example "the day we met"
+  herName: "Yuvani",                 // her name, shown in the opening line (leave empty to skip)
   myName: "",                  // your name, shown at the very end
   togetherSince: "2026-05-07", // example date: replace with the day you got together (YYYY-MM-DD)
   finalMessage: "Happy New Year, my love. This is just the beginning.",
   // Music: leave a path as "" to play nothing. Put mp3 files in an audio folder, for example "audio/story.mp3".
   music: {
-    story: "",                 // starts when she scrolls into the moments, and keeps playing
+    story: "audio/FirstSight.mp3",                 // starts when she scrolls into the moments, and keeps playing
     yes: "",                   // replaces the story song the moment she taps Yes
     volume: 0.5                // 0 is silent, 1 is full
   },
@@ -402,7 +423,7 @@ const CONFIG = {
       "I will listen first, be patient when it is hard, and make you laugh on the days you forgot how.",
       "I want to grow with you, not just alongside you. Let us learn, try and get better together in 2027."
     ],
-    signoff: "Always yours"       // your name is added after it, if you set myName
+    signoff: "Always yours, Santhosh 💋"       // your name is added after it, if you set myName
   },
   yesTaps: 6,                  // how many taps on Yes fill the heart before the celebration
   noLabels: ["No", "Are you sure?", "Really?", "Try again", "Too slow", "Just say yes", "Okay, yes"],
@@ -410,55 +431,104 @@ const CONFIG = {
     // photos is optional. Each photo has its own text: what you want to say about it.
     // Leave photos out and the moment shows as one polaroid with your one-line note written on it. The swipe hint shows on the first moment only. src: paste a data: URI, or leave "" to show a placeholder.
     // These photos and notes are examples.
-    { month: "January",   short: "Jan", title: "The first hello",        line: "A small moment that quietly changed everything.",        secret: "I replayed it all night and could not stop smiling.",
+    { title: "Our First Meet - Mudivin Pudhu Thudakkam",  line: "Oru chinna visiyam periya impact ah create pannirunchi.", secret: "Yenna paaka vandhadhukku nandri, yenna vittutu pogamaa irundhadhukku nandri, forever i will be grateful to you 🙇",
       photos: [
-        { src: "photos/img-01.jpg", text: "I replayed it all night and could not stop smiling." },
-        { src: "", text: "The first time you laughed at my joke, I forgot what I was saying." },
-        { src: "", text: "I did not know it yet, but everything was about to change." }
+        { src: "photos/FirstMeet-img-9.jpg", text: "Ippaiyum indha Kaiyur yenakku romba pidikkum 🥰, pinanji vidduven yen kaiyuroda" },
+        { src: "photos/FirstMeet-img-6.jpg", text: "Payaasathula chicken thotu saapta mudhal aal naanaadhaa iruppen 🤣" },
+        { src: "photos/FirstMeet-img-1.jpg", text: "Namba first photos, bilal dhaa eduthom, azhaagaa irukeenga ☺️" },
+        { src: "photos/FirstMeet-img-7.jpg", text: "Innoru vaati starbuck pakkamey pogamaaten paa, andha taste innum naakulaiye irukku 🤣" },
+        { src: "photos/FirstMeet-img-4.jpg", text: "Ivalovu naal yenga irundheenga, yen yenna paaka varla 🫠" },
+        { src: "photos/FirstMeet-img-5.jpg", text: "Ambience Nalla irunchi la 😍" },
+        { src: "photos/FirstMeet-img-8.jpg", text: "Neenga icecream ooti vittadhu yennakku romba puduchi irunchi, Thank you nga 😊" },
+        { src: "photos/FirstMeet-img-2.jpg", text: "Nee dhaaney yennathula...." },
+        { src: "photos/FirstMeet-img-3.jpg", text: "Romba Azhagaa irukeenga 😘" }
       ] },
-    { month: "March",     short: "Mar", title: "Our first long walk",    line: "No plan, no destination, hours that felt like minutes.", secret: "I did not want that walk to end.",
+    { title: "16 Oct 2026 - Avaludan oru naal ", line: "Kumudhaa happy annachi.... 🥰", secret: "Thanks for that day 🥰, yenakku nu panna yaarum irukkamataangalo nu nenappu varaarudhu ini, yenakkunu oruthi irukaa, yen yuvani, ava yenna thedi varuvaa 🫂💋",
       photos: [
-        { src: "", text: "We walked with no plan and no destination." },
-        { src: "", text: "Hours passed like minutes, and I never checked the time." },
-        { src: "", text: "I did not want that walk to end." }
+        { src: "photos/MyBirthDay-img-11.jpg", text: "Paakavey yevalovu happy ahh iruom 🥰" },
+        { src: "photos/MyBirthDay-img-14.jpg", text: "Sooooooo Cute 🥰☺️" },
+        { src: "photos/MyBirthDay-img-15.jpg", text: "Bill ah paathu naaney aadi poten, rendu dosa thinnadhu kuthamaadaa nu 🤣" },
+        { src: "photos/MyBirthDay-img-19.jpg", text: "First time podren pink colour, pudikumaa nu therila. Birthday ku poten, pudichirunchi..., sorry nga 😔" },
+        { src: "photos/MyBirthDay-img-21.jpg", text: "Yeppo last ahh nalla more kudichen nu therila, romba naal ku aprem kuduchaa maari irunchu 😋" },
+        { src: "photos/MyBirthDay-img-26.jpg", text: "Writer's cafe ponum nu irundhen yeppaiyaachum, lucky me, unga kooda dhaa ponum nu irundhirukku pola 😇" },
+        { src: "photos/MyBirthDay-img-27.jpg", text: "Idhu dhaa special ney theiyaama order pannen, Writer's Hot Chocolate 😋" },
+        { src: "photos/MyBirthDay-img-24.jpg", text: "Indha blue colour dress potrukka Ponnu number kedaikumaa 😉" },
+        { src: "photos/MyBirthDay-img-32.jpg", text: "Maraadhu..." },
+        { src: "photos/MyBirthDay-img-34.jpg", text: "Ungala touch ey pannama, yeppadi pocorn ah gaali panna paatheelgala 🤣" },
+        { src: "photos/MyBirthDay-img-39.jpg", text: "Andha paiyen paavamaa irukaan paaka, nalla paathukonga ☺️" },
+        { src: "photos/MyBirthDay-img-43.jpg", text: "Yen yuvani 🥰" },
+        { src: "photos/MyBirthDay-img-45.jpg", text: "tea with story ❌️, tea with you ✅️" },
+        { src: "photos/MyBirthDay-img-48.jpg", text: "Magic kaata vaa, next photo ponga" },
+        { src: "photos/MyBirthDay-img-49.jpg", text: "Eppudi... 🪄, light ahh theriyudhey nu paakadheenga, namba aalu dhaa olunjirukka latchanam appdi 🤣" },
+        { src: "photos/MyBirthDay-img-50.jpg", text: "Mass ahh cute ahh irukeenga kaaa ☺️" },
+        { src: "photos/MyBirthDay-img-61.jpg", text: "😍" },
+        { src: "photos/MyBirthDay-img-62.jpg", text: "Refreshing ahh irunchi, not only the drink, also you're presence 🙂‍↕️" },
+        { src: "photos/MyBirthDay-img-65.jpg", text: "I love you soooooo much yuvani 🤍" },
+        // { src: "photos/MyBirthDay-img-44.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-51.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-53.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-57.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-58.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-59.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-38.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-5.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-29.jpg", text: "" },
+        // { src: "photos/MyBirthDay-img-30.jpg", text: "" },
       ] },
-    { month: "April",     short: "Apr", title: "A day just for us",      line: "Good food, bad jokes, and your laugh.",                  secret: "That is when I knew you were my favourite person.",
+    { title: "Praise the Lord ✝️", line: "Oru good soul ah yennaku thandhadhukku, nandri.", secret: "",
       photos: [
-        { src: "", text: "We had no plan, and that was the plan." },
-        { src: "", text: "I was supposed to be reading the menu. I was looking at you." },
-        { src: "", text: "If I could only keep one photo from this year, it would be this one." }
+            { src: "photos/DayOut-img-7.jpg", text: "அவன் அருளாலே அவன் தாள் வணங்கி 🛐" },
+            { src: "photos/DayOut-img-4.jpg", text: "Sweet ahh irukkum nu sollitu, Elathukkum munnadi kai anga dhaa irukku 🤣" },
+            { src: "photos/DayOut-img-5.jpg", text: "Briyani Ultimate 😋" },
+            { src: "photos/DayOut-img-17.jpeg", text: "Japan Chicken meratti vitruchi 🤤" },
+            { src: "photos/DayOut-img-9.jpg", text: "Kadavuley indha ponna yeppadiyaavadhu yenakku katti vachirunga 🛐" },
+            { src: "photos/DayOut-img-14.jpg", text: "✝️" },
+            { src: "photos/DayOut-img-16.jpg", text: "oru Glass, rendu starw vaa irundhirukalaam 😘" }
+            // { src: "photos/DayOut-img-12.jpg", text: "" },
+            // { src: "photos/DayOut-img-15.jpg", text: "" },
+
+
       ] },
-    { month: "June",      short: "Jun", title: "The rainy evening",      line: "We got soaked and neither of us cared.",                 secret: "I would take a hundred rainy evenings like that.",
+    { title: "Oyaadha payanam", line: "Yevalovu dhaa nambulukku work, tiredness, pain, sleep, tension yellam irundhaalum, inda maadri orutavangulukku oruthavanga wait panni, time spend pandrathu nalla irukku", secret: "Last photo: Namba kalaan saapdumbodhu namba kaal touch aachu, semma feel ahh irunchi yenney therila, ",
       photos: [
-        { src: "", text: "The sky opened up and neither of us ran." },
-        { src: "", text: "We were soaked, and you were still laughing." },
-        { src: "", text: "I would take a hundred rainy evenings like this." }
+            {src: "photos/TravelTime-img-16.jpg", text: "Yenakku maanga naa romba pudikkum 🤍💋" },
+            { src: "photos/TravelTime-img-1.jpg", text: "Innoru magic, Next photo ponga" },
+            { src: "photos/TravelTime-img-5.jpg", text: "easy ahh kandupudichirupeenga, Ippaiyum namba aal dhaa 🪄🤣" },
+            { src: "photos/TravelTime-img-10.jpg", text: "anaikku yenna nu therila, vervailaiye kulichiten 😓" },
+            { src: "photos/TravelTime-img-18.jpg", text: "😚" },
+            { src: "photos/TravelTime-img-22.jpg", text: "27 Nov, the day you said i love you 🤍🫂" },
+            { src: "photos/TravelTime-img-26.jpg", text: "Last ahh alwarepet la saapten kaalaaan, aprem unga kooda saapdrathu dhaa 😋" }
+            // { src: "photos/TravelTime-img-4.jpg", text: "" },
+            // { src: "photos/TravelTime-img-6.jpg", text: "" },
+            // { src: "photos/TravelTime-img-7.jpg", text: "" },
+            // { src: "photos/TravelTime-img-8.jpg", text: "" },
+            // { src: "photos/TravelTime-img-9.jpg", text: "" },
+            // { src: "photos/TravelTime-img-11.jpg", text: "" },
+            // { src: "photos/TravelTime-img-14.jpg", text: "" },
+            // { src: "photos/TravelTime-img-15.jpg", text: "" },
       ] },
-    { month: "July",      short: "Jul", title: "Your birthday",          line: "I wanted one day to feel as special as you are.",        secret: "I was more nervous about your smile than anything.",
+    { title: "Random captures", line: "", secret: "I was more nervous about your smile than anything.",
       photos: [
-        { src: "", text: "I planned this day for weeks, and I was still nervous." },
-        { src: "", text: "Your smile when you saw it was worth every minute." },
-        { src: "", text: "I wanted one day to feel as special as you are." }
+        { src: "photos/Random-img-1.jpg", text: "Yen Papaa 🫂💋" },
+        { src: "photos/Random-img-2.jpg", text: "R.S, Good Morning Madam 🥰" },
+        { src: "photos/Random-img-3.jpg", text: "Chellam, so seewt 😚" },
+        { src: "photos/Random-img-4.jpg", text: "💋" },
+        { src: "photos/Random-img-5.jpg", text: "🤍" },
+        { src: "photos/Random-img-6.jpg", text: "Anbil Aven..." },
+        { src: "photos/Random-img-7.jpg", text: "🥰" },
+        { src: "photos/Random-img-8.jpg", text: "😋" },
+        { src: "photos/Random-img-10.jpg", text: "🥤" },
+        // { src: "photos/Random-img-11.jpg", text: "" },
+        // { src: "photos/Random-img-12.jpg", text: "" }
       ] },
-    { month: "September", short: "Sep", title: "The trip we talk about", line: "Somewhere new, with you beside me.",                     secret: "Home is wherever you are.",
+    { title: "Momos...", line: "Somewhere new, with you beside me.", secret: "",
       photos: [
-        { src: "", text: "I packed the bag a week early because I was too excited." },
-        { src: "", text: "You said the view was nothing special, then took twenty photos." },
-        { src: "", text: "Lost, hungry and laughing. My favourite version of us." },
-        { src: "", text: "Wherever we go next, I want to go with you." }
+            { src: "photos/Momos-img-6.jpg", text: "Jodi porutham super 🥰" },
+            { src: "photos/Momos-img-3.jpg", text: "Best momos i had so far.. 😋" },
+            { src: "photos/Momos-img-1.jpg", text: "Next time Non-Veg sapdrom paa 🤤" },
+            { src: "photos/Momos-img-2.jpg", text: "Konjikittey irukaalm pola irukkum indha photo va paatha, Sooooo Cute 🥰😘" },
+            { src: "photos/Momos-img-5.jpg", text: "What a nice eve..." },
       ] },
-    { month: "October",   short: "Oct", title: "An ordinary night",      line: "Nothing happened, and it was perfect.",                  secret: "The ordinary days with you are my favourites.",
-      photos: [
-        { src: "", text: "Nothing happened, and it was perfect." },
-        { src: "", text: "Takeaway, bad TV, and you next to me." },
-        { src: "", text: "The ordinary days with you are my favourites." }
-      ] },
-    { month: "December",  short: "Dec", title: "Right now",              line: "A year older, and I still get excited when you text.",   secret: "Thank you for every single day of this year.",
-      photos: [
-        { src: "", text: "A year older, and I still get excited when you text." },
-        { src: "", text: "Look how far we have come in one year." },
-        { src: "", text: "Thank you for every single day of it." }
-      ] }
   ],
 };
 /* ===== END EDIT BLOCK ===== */
@@ -615,8 +685,26 @@ const CONFIG = {
   const Header = (() => {
     if (CONFIG.herName) { $("eyebrow").textContent = `For ${CONFIG.herName}  ·  2026 → 2027`; }
     $("footNote").textContent = CONFIG.herName ? `For ${CONFIG.herName}, with love${CONFIG.myName ? ` from ${CONFIG.myName}` : ""}` : "Made with love";
-    $("facts").innerHTML = `<li>${CONFIG.memories.length} moments</li><li>1 question</li>`;
-    $("begin").addEventListener("click", () => { Music.start(); $("story").scrollIntoView({ behavior: scrollBehavior, block: "start" }); });
+    if ($("facts")) $("facts").innerHTML = `<li>${CONFIG.memories.length} moments</li><li>1 question</li>`;
+    /* The password is typed here, on the first screen. The right word opens the page and starts the music. */
+    const secret = String(CONFIG.password || "").trim().toLowerCase();
+    const input = $("gateInput"), form = $("beginForm"), msg = $("gateMsg");
+    if (!secret) { input.hidden = true; msg.hidden = true; input.removeAttribute("placeholder"); }
+    let misses = 0;
+    const WRONG = ["Not quite, try again", "Hmm, that is not it", "So close, think a little more"];
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (secret && input.value.trim().toLowerCase() !== secret) {
+        misses++; buzz([40, 30, 40]);
+        msg.textContent = (misses >= 2 && CONFIG.passwordHint) ? `Hint: ${CONFIG.passwordHint}` : WRONG[(misses - 1) % WRONG.length];
+        form.classList.remove("is-wrong"); void form.offsetWidth; form.classList.add("is-wrong");
+        input.select();
+        return;
+      }
+      document.body.classList.add("is-begun"); form.hidden = true;
+      Music.begin();
+      setTimeout(() => document.querySelector(".together").scrollIntoView({ behavior: scrollBehavior, block: "start" }), 60);
+    });
     const since = new Date(`${CONFIG.togetherSince}T00:00:00`);
     const tick = () => {
       const t = Math.max(0, Date.now() - since.getTime());
@@ -660,7 +748,7 @@ const CONFIG = {
         <div class="stack__card" style="--rot:${ROT[k % ROT.length]}">
           <div class="polaroid__photo">${photoMarkup(ph, m, i, k)}</div>
           <div class="stack__caption">
-            <span class="stack__date">${esc(m.short || m.month)} 2026${multi ? ` · ${k + 1} / ${n}` : ""}</span>
+            ${multi ? `<span class="stack__date">${k + 1} / ${n}</span>` : ""}
             ${ph.text ? `<p class="stack__text">${esc(ph.text)}</p>` : ""}
           </div>
         </div>`).join("");
@@ -702,6 +790,7 @@ const CONFIG = {
 
       /* bring the arrows under the photos into view, without pushing the photos off the top */
       const reveal = () => {
+        if (CONFIG.autoScroll !== true) { return; }   /* off by default: the page never moves by itself while she swipes */
         const target = el.querySelector(".stack__bar") || deck;
         if (!target) { return; }
         const over = target.getBoundingClientRect().bottom - (window.innerHeight - 96);   /* clear of the floating bar */
@@ -726,9 +815,17 @@ const CONFIG = {
           busy = false;
         }, reduce ? 0 : 420);
       };
+      /* the previous photo flies back in from the left and lands on top of the pile */
       const back = () => {
         if (busy || n < 2) { return; }
-        markUsed(); reveal(); cur = (cur - 1 + n) % n; paint(true);
+        busy = true; markUsed(); reveal();
+        const old = slides[cur], prev = slides[(cur - 1 + n) % n];
+        old.style.transition = ""; old.style.transform = ""; old.style.opacity = "";   /* let go of the card she was dragging */
+        prev.style.transition = "none"; prev.style.transform = "translateX(-130%) translateY(-3%) rotate(-16deg)"; prev.style.opacity = "0";
+        cur = (cur - 1 + n) % n; paint(true);
+        void prev.offsetWidth;
+        prev.style.transition = ""; prev.style.transform = ""; prev.style.opacity = "";
+        setTimeout(() => { busy = false; }, reduce ? 0 : 420);
       };
 
       deck.addEventListener("pointerdown", (e) => {
@@ -755,7 +852,7 @@ const CONFIG = {
           if (!cancelled && performance.now() - g.t < 500 && Math.hypot(dx, dy) < 10) { sendHeart(e.clientX, e.clientY); }
           return;
         }
-        if (!cancelled && (Math.abs(dx) > 80 || (Math.abs(g.v) > 0.5 && Math.abs(dx) > 45))) { fling(dx > 0 ? 1 : -1); }
+        if (!cancelled && (Math.abs(dx) > 80 || (Math.abs(g.v) > 0.5 && Math.abs(dx) > 45))) { if (dx < 0) { fling(-1); } else { back(); } }   /* swipe left: next photo. swipe right: previous photo */
         else { card.style.transition = ""; card.style.transform = ""; }
       };
       deck.addEventListener("pointerup", (e) => release(e, false));
@@ -810,11 +907,11 @@ const CONFIG = {
       el.className = "memory";
       const heading = `<h3>${esc(m.title)}</h3>${noPhoto ? "" : `<p class="memory__line">${esc(m.line)}</p>`}`;
       const tail = `
-        <button class="btn btn--ghost" type="button" aria-expanded="false">The part I didn’t say</button>
+        <button class="btn btn--ghost" type="button" aria-expanded="false">Sollama vittadhu</button>
         <div class="secret"><div class="secret__body"><p class="secret__text">
           <span class="sr">${esc(m.secret)}</span><span class="secret__typed" aria-hidden="true"></span><span class="secret__ghost" aria-hidden="true">${esc(m.secret)}</span>
         </p></div></div>`;
-      el.innerHTML = `<p class="memory__month">${esc(m.month)}</p>${heading}${stackMarkup(m, i, photos, noPhoto)}${tail}`;
+      el.innerHTML = `${heading}${stackMarkup(m, i, photos, noPhoto)}${tail}`;
 
       /* secret note */
       const toggle = el.querySelector(".btn--ghost"), typed = el.querySelector(".secret__typed"), ghost = el.querySelector(".secret__ghost");
@@ -869,6 +966,7 @@ const CONFIG = {
 
     const ensureContext = () => {
       if (ctx) { return true; }
+      if (location.protocol === "file:") { return false; }   /* opened from a folder: the browser silences WebAudio for local files, so use plain volume */
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) { return false; }
       try { ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination); return true; } catch (e) { ctx = null; return false; }
@@ -898,7 +996,13 @@ const CONFIG = {
       if (current) {
         const next = getTrack(current);
         if (ctx && ctx.state === "suspended") { ctx.resume(); }
-        next.el.play().catch(() => { /* blocked or missing: stay quiet */ });
+        const tried = next.el.play();
+        if (tried && tried.then) {
+          tried.then(() => { disarm(); }).catch((err) => {
+            /* the browser blocked it (no tap yet): wait for her next tap or key and try again */
+            if (err && err.name === "NotAllowedError" && current === next.src) { current = null; started = false; refresh(); arm(); }
+          });
+        }
         setLevel(next, target(), 1.2);
       }
     };
@@ -910,11 +1014,23 @@ const CONFIG = {
     };
     const onFirst = (e) => { if (e.target && e.target.closest && e.target.closest("#music")) { return; } start(); };
     const events = ["pointerup", "touchend", "click", "keydown"];
+    let armed = false;
+    const arm = () => { if (!armed) { armed = true; events.forEach((n) => document.addEventListener(n, onFirst)); } };
+    const disarm = () => { if (armed) { armed = false; events.forEach((n) => document.removeEventListener(n, onFirst)); } };
+    /* let the other song's player be unlocked by the same first tap, so it can start later without another one */
+    const prime = (src) => {
+      if (!src || src === current) { return; }
+      const t = getTrack(src);
+      if (t.gain) { t.gain.gain.value = 0; } else { t.el.volume = 0; }
+      const done = () => { if (current !== src) { t.el.pause(); try { t.el.currentTime = 0; } catch (e) { /* not ready */ } } };
+      const p = t.el.play(); if (p && p.then) { p.then(done).catch(() => {}); }
+    };
     const start = () => {
       if (!has || started) { return; }
-      started = true; events.forEach((n) => document.removeEventListener(n, onFirst));
+      started = true;
       ensureContext(); if (ctx && ctx.state === "suspended") { ctx.resume(); }
       refresh(); play(wanted);
+      if (!wanted) { disarm(); [storySong, yesSong].forEach(prime); }
     };
     const setMuted = (m) => {
       muted = m; refresh();
@@ -926,27 +1042,29 @@ const CONFIG = {
     /* nothing above the moments; the story song once she reaches them (and it keeps going); the yes song after Yes */
     const choose = () => (said && yesSong ? yesSong : (reached || said) ? storySong : "");
     const update = () => {
-      if (!has) { return; }
-      if (!reached && storyEl.getBoundingClientRect().top < window.innerHeight * 0.55) { reached = true; }
+      if (!has || !document.body.classList.contains("is-begun")) { return; }
+      if (!reached && storyEl.getBoundingClientRect().top < window.innerHeight * 0.55) { reached = true; if (!started) { start(); } }
       const src = choose();
       if (src !== wanted) { wanted = src; play(wanted); }
     };
     const yes = () => { said = true; update(); };
+    /* Begin: the page is revealed and the first song starts right away */
+    const begin = () => { reached = true; start(); update(); };
     /* the voice note turns the music down while it plays */
     const duck = (on) => { ducked = on; const t = current ? tracks.get(current) : null; if (t) { setLevel(t, target(), 0.6); } };
 
     if (has) {
       btn.hidden = false; refresh();
       const chip = document.createElement("li"); chip.textContent = "best with sound";
-      const list = $("facts"); list.insertBefore(chip, list.lastElementChild);
+      const list = $("facts"); if (list) list.insertBefore(chip, list.lastElementChild);
       btn.addEventListener("click", () => { if (!started) { start(); } else { setMuted(!muted); } });
-      events.forEach((n) => document.addEventListener(n, onFirst));
+      arm();
       document.addEventListener("visibilitychange", () => {
         if (!ctx) { return; }
         if (document.hidden) { ctx.suspend(); } else if (started && !muted) { ctx.resume(); }
       });
     }
-    return { start, update, duck, yes };
+    return { start, update, duck, yes, begin };
   })();
 
   /* ---------- voice note ---------- */
@@ -1017,7 +1135,7 @@ const CONFIG = {
       current = best;
       cards.forEach((c, i) => c.classList.toggle("is-active", i === best));
       pill.hidden = !(box.top < vh * 0.2 && box.bottom > vh * 0.65);
-      $("pText").textContent = `${CONFIG.memories[best].month} · ${best + 1} of ${cards.length}`;
+      $("pText").textContent = `Moment ${best + 1} of ${cards.length}`;
       $("pPrev").disabled = best === 0; $("pNext").disabled = best === cards.length - 1;
     };
     return { update };
