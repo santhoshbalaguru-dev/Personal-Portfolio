@@ -8,7 +8,7 @@
 <meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as polaroids with a handwritten note, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that starts when the moments begin and changes when she says yes, and a voice note and fireworks after she says yes, a letter she opens, a live countdown to midnight and a playful yes-or-no question where the No button runs away and she taps Yes several times to fill a heart. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&family=Noto+Sans+Tamil:wght@400;500&display=swap">
 <style>
 /* Layout: one narrow column. Hero with a start button, a glowing thread carrying polaroid memories, a floating memory navigator, a music button, a midnight countdown and the question. Committed single soft-white and lavender look, with a Midnight Purple footer. */
 
@@ -228,8 +228,12 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .letter__inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s var(--dur-slow); }
 .letter.is-open .letter__inner { visibility: visible; transition-delay: 0s; }
 .letter__sheet { margin-top: var(--s-4); padding: var(--s-5) var(--s-4); background: var(--frame); border-radius: var(--r-md); box-shadow: var(--shadow); text-align: left; border: 1px solid var(--line); }
-.letter__sheet p { margin: 0 0 var(--s-3); font-family: var(--hand); font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.28; color: var(--ink); opacity: 0; transform: translateY(8px); }
+.letter__sheet p { white-space: pre-line; margin: 0 0 var(--s-3); font-family: var(--hand), "Noto Sans Tamil", sans-serif; font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.4; color: var(--ink); opacity: 0; transform: translateY(8px); }
 .letter.is-open .letter__sheet p { opacity: 1; transform: none; transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.45s); }
+.letter__sheet p.ta { font-size: clamp(1.05rem, 4.5vw, 1.25rem); line-height: 1.55; }
+.letter__rule { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-4) 0; color: var(--purple); opacity: 0; }
+.letter__rule::before, .letter__rule::after { content: ""; flex: 1; height: 1px; background: var(--light); }
+.letter.is-open .letter__rule { opacity: 1; transition: opacity var(--dur-slow) var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.45s); }
 .letter__sheet .letter__sign { margin: var(--s-4) 0 0; text-align: right; color: var(--deep); }
 .finale { text-align: center; padding-block: var(--s-3) var(--s-6); }
 .finale .note { color: var(--muted); font-size: 0.9rem; margin: 0; }
@@ -278,7 +282,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .letter__open, .letter__paper, .letter__sheet p, .letter__env .flap, .memory, .secret, .no, .yes, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
+  .letter__open, .letter__paper, .letter__sheet p, .letter__rule, .letter__env .flap, .memory, .secret, .no, .yes, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
   .memory.is-pending { opacity: 1; transform: none; }
   body.is-begun main > :not(.hero), .gate__form.is-wrong, .answer.is-shown, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring, .fill__heart.is-pulse { animation: none; }
 }
@@ -418,15 +422,32 @@ const CONFIG = {
   // A letter about how you will take care of her. Leave paragraphs empty ([]) to hide the whole section. These lines are examples.
   letter: {
     paragraphs: [
-      "I do not have big promises. I have small ones I plan to keep every single day.",
-      "When you are tired, I will make it lighter. When you are sad, I will sit with you before I try to fix anything.",
-      "I will listen first, be patient when it is hard, and make you laugh on the days you forgot how.",
-      "I want to grow with you, not just alongside you. Let us learn, try and get better together in 2027."
+      "ஒரு பறவையின் பயணம் 🕊️",
+      "சிறகுகள் இருந்தும் பறக்க முடியா பறவை,\nசிரிக்கத் தெரிந்தும் மகிழ முடியா பறவை...\nவீடு இருந்தும் நிம்மதி இல்லாமல்,\nஉறவுகள் சூழ்ந்தும் தனிமையில் வாழ்ந்த பறவை...",
+      "காலங்கள் கடந்தன, காயங்கள் வளர்ந்தன,\nகனவுகள் யாவும் மௌனத்தில் மறைந்தன...\nவானம் இருந்தும் வழிகள் இல்லாமல்,\nசிறகுகள் இருந்தும் சுதந்திரம் இல்லாமல்...",
+      "அந்தப் பயணத்தில் ஒரு வேடன் வந்தான்,\nஅதன் அழகோடு மௌனத்தையும் ரசித்தான்...\nஅதன் அருகில் இருக்க ஆசை கொண்டான்,\nஅதன் மகிழ்ச்சியில் சிறு பங்கும் வேண்டினான்...",
+      "ஒருநாள் வலையில் சிக்கியது பறவை,\nவிடுபடத் துடித்தன அதன் சிறகுகள்...\nஅதன் வலியைக் கண்ட அந்த வேடன்,\nமெதுவாகத் திறந்தான் அந்த வலையை...",
+      "அம்பால் அல்ல, அன்பால்...\nபிடித்திட அல்ல, பறக்க விடவே...",
+      "சிறகுகளை விரித்துப் பறந்தது பறவை,\nபல காலங்களுக்குப் பின் தனக்கான வானத்தை நோக்கி...\nகடந்த காலக் காயங்கள் மறையாவிட்டாலும்,\nபுதிய கனவுகளுக்கு வழி பிறந்தது...",
+      "அதன் பயணம் இன்னும் தொடர்கிறது,\nபுதிய வானங்களும் காத்திருக்கின்றன...\nஅந்தப் பயணத்தில் வேடனும் ஒரு நினைவாக,\nஅதன் சுதந்திரத்தில் அன்பும் ஒரு காரணமாக...",
+      "சில நேரங்களில் அன்பு என்பது\nஒருவரின் பயணத்தில் உடன் செல்வது...\nசில நேரங்களில்,\nஅவர்கள் மீண்டும் பறக்க ஒரு சிறு காரணமாவது.",
+      "Ippadikku, vedan",
+      "---",
+      "Neriya yousikaadhenga madam and live the present. Aprem thirumbi paathaa idhellam maa namba yousichitu time waste pannitu irundhom nu thonum. Nadakaradhu nadakka dhaa podhu, adha nenachi nambala kastapaduthikaama, irukura moment ah enjoy pannuvom.",
+      "Namakkulla aayiram karuthu verupaadu vandhirukalaam ini aayiram varalam, varum. Adhu varumbodhu rendu paer ooda way of expressing feelings different ahh irundhaalum, orutharukku oruthar vittu kudukaama irukanum, irupom.\nNamba rendu pearum neriya edathula vittu kuduthu porom. Nee Oru vaati sollirukka nabagam irukka \"Vittu kudupaver kettu pogamataar\" nu, adha apdiye follow pannuvom. Yaarum mela illa yaarum keelaiyum illa, we are equals, enakku onnu neenga varuveenga nu theriyum, unakku onnu naa naa kandippa varuven.",
+      "En mela unakku Veruppu, kovam, Ego, sogam, varutham edaachum irundha yenna machiru naa unna kasatapaduthanum nu pannirukka maaten, same neeyum yenna kastapadutha pannirukka maaten nu yenakku theriyum. Yellam situation dhaan, Yellamey nethoda mudinji pochu, let this year be a new and fresh beginning for us, new yuvani and new santhosh. I want us to be as happy as ever and you too.",
+      "Indha maadri chinna chinna happay moments laam dhaa namba life ku oru meaning ahh tharudhu, andhellam andha moment la mattum enjoy pannitu kadandhupoiraama, yeppaiyum thirumbipaakaanum.",
+      "unga aasaigal laam fullfill pannanum nu yenakku aasaiyaa irukkum, kandipaa pannuven, Future la.",
+      "I enjoyed every moment when we are together.",
+      "2026 is the best year i had so far, because it gave me the girl who i loved more than anyone and anything in the world. 🫂",
+      "\"Naal dhorum un nenaivaal vaadinen\nEn kaadhalai unidam thara.....\"",
+      "I love you soooo much yuvani, yenakku unna romba pidikkum.",
+      "Wishing us a happy New year, I Love you chellam 😘."
     ],
     signoff: "Always yours, Santhosh 💋"       // your name is added after it, if you set myName
   },
   yesTaps: 6,                  // how many taps on Yes fill the heart before the celebration
-  noLabels: ["No", "Are you sure?", "Really?", "Try again", "Too slow", "Just say yes", "Okay, yes"],
+  noLabels: ["No", "Are you sure?", "unmaiyaavaa", "try again", "Too slow", "yes sollungulen", "Ponaapodhu, yes"],
   memories: [
     // photos is optional. Each photo has its own text: what you want to say about it.
     // Leave photos out and the moment shows as one polaroid with your one-line note written on it. The swipe hint shows on the first moment only. src: paste a data: URI, or leave "" to show a placeholder.
@@ -445,7 +466,7 @@ const CONFIG = {
       ] },
     { title: "16 Oct 2026 - Avaludan oru naal ", line: "Kumudhaa happy annachi.... 🥰", secret: "Thanks for that day 🥰, yenakku nu panna yaarum irukkamataangalo nu nenappu varaarudhu ini, yenakkunu oruthi irukaa, yen yuvani, ava yenna thedi varuvaa 🫂💋",
       photos: [
-        { src: "photos/MyBirthDay-img-11.jpg", text: "Paakavey yevalovu happy ahh iruom 🥰" },
+        { src: "photos/MyBirthDay-img-11.jpg", text: "Paakavey yevalovu happy ahh irukkom, ipdiye irukanum 🥰" },
         { src: "photos/MyBirthDay-img-14.jpg", text: "Sooooooo Cute 🥰☺️" },
         { src: "photos/MyBirthDay-img-15.jpg", text: "Bill ah paathu naaney aadi poten, rendu dosa thinnadhu kuthamaadaa nu 🤣" },
         { src: "photos/MyBirthDay-img-19.jpg", text: "First time podren pink colour, pudikumaa nu therila. Birthday ku poten, pudichirunchi..., sorry nga 😔" },
@@ -454,8 +475,8 @@ const CONFIG = {
         { src: "photos/MyBirthDay-img-27.jpg", text: "Idhu dhaa special ney theiyaama order pannen, Writer's Hot Chocolate 😋" },
         { src: "photos/MyBirthDay-img-24.jpg", text: "Indha blue colour dress potrukka Ponnu number kedaikumaa 😉" },
         { src: "photos/MyBirthDay-img-32.jpg", text: "Maraadhu..." },
-        { src: "photos/MyBirthDay-img-34.jpg", text: "Ungala touch ey pannama, yeppadi pocorn ah gaali panna paatheelgala 🤣" },
-        { src: "photos/MyBirthDay-img-39.jpg", text: "Andha paiyen paavamaa irukaan paaka, nalla paathukonga ☺️" },
+        { src: "photos/MyBirthDay-img-34.jpg", text: "Ungala touch ey pannama, yeppadi pocorn ah gaali panna paathegala 🤣" },
+        { src: "photos/MyBirthDay-img-39.jpg", text: "Andha paiyen paaka paavamaa irukaan, nalla paathukonga ☺️" },
         { src: "photos/MyBirthDay-img-43.jpg", text: "Yen yuvani 🥰" },
         { src: "photos/MyBirthDay-img-45.jpg", text: "tea with story ❌️, tea with you ✅️" },
         { src: "photos/MyBirthDay-img-48.jpg", text: "Magic kaata vaa, next photo ponga" },
@@ -507,7 +528,7 @@ const CONFIG = {
             // { src: "photos/TravelTime-img-14.jpg", text: "" },
             // { src: "photos/TravelTime-img-15.jpg", text: "" },
       ] },
-    { title: "Random captures", line: "", secret: "I was more nervous about your smile than anything.",
+    { title: "Random captures", line: "Mothamaa paaka nalla irukku", secret: "1st photo: Bus la full ahh paathutey irundhen neenga thoonguradha",
       photos: [
         { src: "photos/Random-img-1.jpg", text: "Yen Papaa 🫂💋" },
         { src: "photos/Random-img-2.jpg", text: "R.S, Good Morning Madam 🥰" },
@@ -521,7 +542,7 @@ const CONFIG = {
         // { src: "photos/Random-img-11.jpg", text: "" },
         // { src: "photos/Random-img-12.jpg", text: "" }
       ] },
-    { title: "Momos...", line: "Somewhere new, with you beside me.", secret: "",
+    { title: "Momos...", line: "", secret: "",
       photos: [
             { src: "photos/Momos-img-6.jpg", text: "Jodi porutham super 🥰" },
             { src: "photos/Momos-img-3.jpg", text: "Best momos i had so far.. 😋" },
@@ -947,7 +968,7 @@ const CONFIG = {
     if (!paras.length) { return; }
     box.hidden = false;
     const sign = [L.signoff, CONFIG.myName].filter(Boolean).join(", ");
-    $("letterSheet").innerHTML = paras.map((t, k) => `<p style="--i:${k}">${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign" style="--i:${paras.length}">${esc(sign)}</p>` : "");
+    $("letterSheet").innerHTML = paras.map((t, k) => t.trim() === "---" ? `<div class="letter__rule" style="--i:${k}" aria-hidden="true"><span>♡</span></div>` : `<p${/[\u0B80-\u0BFF]/.test(t) ? ' class="ta"' : ""} style="--i:${k}">${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign" style="--i:${paras.length}">${esc(sign)}</p>` : "");
     $("letterOpen").addEventListener("click", () => {
       $("letterOpen").setAttribute("aria-expanded", "true"); box.classList.add("is-open");
       Hearts.sparkle($("letterOpen")); buzz(20);
