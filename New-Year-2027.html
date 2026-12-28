@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Our year in moments</title>
 <meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as polaroids with a handwritten note, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that starts when the moments begin and changes when she says yes, and a voice note and fireworks after she says yes, a letter she opens and a playful yes-or-no question where the No button runs away and she taps Yes several times to fill a heart. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
@@ -285,10 +286,28 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
   margin-bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
   padding: var(--s-6) max(16px, env(safe-area-inset-right, 0px)) calc(var(--s-6) + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
-.footer__inner { max-width: 34rem; margin: 0 auto; display: grid; justify-items: center; gap: var(--s-1); }
-.footer__heart { font-size: 1.6rem; color: var(--light); }
-.footer__title { font-family: var(--display); font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1; color: var(--bg); }
-.footer__note { margin: 0; font-size: 0.9rem; color: var(--light); }
+.footer { overflow: hidden; background:
+  radial-gradient(ellipse 70% 50% at 50% 0%, rgba(155,114,207,.45), transparent 70%),
+  radial-gradient(1.5px 1.5px at 12% 30%, #fff, transparent 60%), radial-gradient(1px 1px at 28% 70%, #E9DDFB, transparent 60%),
+  radial-gradient(1.5px 1.5px at 44% 20%, #fff, transparent 60%), radial-gradient(1px 1px at 63% 62%, #E9DDFB, transparent 60%),
+  radial-gradient(1.5px 1.5px at 78% 28%, #fff, transparent 60%), radial-gradient(1px 1px at 90% 75%, #C8A9F0, transparent 60%),
+  radial-gradient(1px 1px at 6% 82%, #C8A9F0, transparent 60%), radial-gradient(1.5px 1.5px at 55% 88%, #fff, transparent 60%),
+  var(--midnight); }
+.footer::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: radial-gradient(1.5px 1.5px at 20% 55%, #fff, transparent 60%), radial-gradient(1.5px 1.5px at 70% 45%, #fff, transparent 60%), radial-gradient(1px 1px at 38% 85%, #fff, transparent 60%), radial-gradient(1px 1px at 85% 12%, #fff, transparent 60%);
+  animation: twinkle 3.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .15; } to { opacity: .9; } }
+.footer__inner { position: relative; max-width: 34rem; margin: 0 auto; display: grid; justify-items: center; gap: var(--s-2); }
+.footer__heartbtn { appearance: none; border: 0; background: none; padding: 1rem; margin: -.5rem; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.footer__heart { width: 2.6rem; height: 2.6rem; fill: #E9DDFB; filter: drop-shadow(0 0 14px rgba(200,169,240,.9)); animation: beat 2.4s ease-in-out infinite; display: block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(1); } 36% { transform: scale(1.12); } 50% { transform: scale(1); } }
+.footer__years { display: flex; align-items: center; gap: .8rem; width: 100%; max-width: 18rem; color: var(--light); font-size: .8rem; letter-spacing: .22em; }
+.footer__years::before, .footer__years::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(200,169,240,.7)); }
+.footer__years::after { transform: scaleX(-1); }
+.footer__title { font-family: var(--display); font-size: clamp(2.2rem, 10vw, 3.1rem); line-height: 1.05; color: var(--bg); text-wrap: balance; text-shadow: 0 0 28px rgba(200,169,240,.5); }
+.footer__title em { color: var(--light); }
+.footer__hand { margin: 0; font-family: "Caveat", cursive; font-size: 1.7rem; line-height: 1.2; color: var(--light); }
+.footer__note { margin: var(--s-1) 0 0; font-size: .8rem; letter-spacing: .08em; color: rgba(233,221,251,.65); }
 
 /* ---------- 10. Motion ---------- */
 @keyframes pop { 40% { transform: scale(1.025); } }
@@ -301,6 +320,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .footer::before, .footer__heart { animation: none; }
   .letter__open, .letter__paper, .letter__sheet p, .letter__rule, .letter__env .flap, .memory, .secret, .no, .yes, .stack__card, .stack__dot, .stack__nav, .stack__hint, .love, .btn { transition: none; }
   .memory.is-pending { opacity: 1; transform: none; }
   body.is-begun main > :not(.hero), .gate__form.is-wrong, .answer.is-shown, .stack__deck.is-bumped, .stack__card.is-nudging, .music.is-waiting, .voice__play.is-ring, .fill__heart.is-pulse { animation: none; }
@@ -409,9 +429,11 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 
 <footer class="footer">
   <div class="footer__inner">
-    <svg class="icon footer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-    <div class="footer__title">Happy New Year 2027</div>
-    <p class="footer__note" id="footNote">Made with love</p>
+    <button class="footer__heartbtn" id="footHeart" type="button" aria-label="Send a little love"><svg class="footer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+    <div class="footer__years" aria-hidden="true">2026 &#10022; 2027</div>
+    <div class="footer__title">Here&rsquo;s to <em>us</em></div>
+    <p class="footer__hand" id="footNote">Made with love</p>
+    <p class="footer__note">Every moment still to come is ours</p>
   </div>
 </footer>
 
@@ -433,7 +455,6 @@ const CONFIG = {
   password: "04092003",        // she types this on the first screen to begin. Leave "" for a plain Begin button. Capital letters do not matter.
   passwordHint: "",            // optional clue, shown after 2 wrong tries, for example "the day we met"
   herName: "Yuvani",                 // her name, shown in the opening line (leave empty to skip)
-  myName: "",                  // your name, shown at the very end
   togetherSince: "2026-05-07", // example date: replace with the day you got together (YYYY-MM-DD)
   finalMessage: "Happy New Year, Yuvani 🤍 A great year is waiting for us, and I want to love you every day of it.",
   // Music: leave a path as "" to play nothing. Put mp3 files in an audio folder, for example "audio/story.mp3".
@@ -442,7 +463,7 @@ const CONFIG = {
     yes: "audio/FirstSight.mp3",                   // replaces the story song the moment she taps Yes
     volume: 0.5                // 0 is silent, 1 is full
   },
-  voiceNote: "audio/voice-note.aac",               // a voice note she can play after she says yes, for example "audio/voice-note.mp3"
+  voiceNote: "audio/voice-note.mp3",               // a voice note she can play after she says yes, for example "audio/voice-note.mp3"
   // A letter about how you will take care of her. Leave paragraphs empty ([]) to hide the whole section. These lines are examples.
   letter: {
     paragraphs: [
@@ -468,7 +489,7 @@ const CONFIG = {
       "I love you soooo much yuvani, yenakku unna romba pidikkum.",
       "Wishing us a happy New year, I Love you chellam 😘."
     ],
-    signoff: "Always yours, Santhosh 💋"       // your name is added after it, if you set myName
+    signoff: "Always yours, Santhosh 💋"
   },
   /* ---- Her reply. After she says Yes, a button opens WhatsApp with her answer already typed to you. ---- */
   replyNumber: "918148974874",             // your WhatsApp number with the country code, digits only, no + or spaces. India example: "919876543210". Leave "" to hide the button.
@@ -733,7 +754,8 @@ const CONFIG = {
   /* ---------- header and counters ---------- */
   const Header = (() => {
     if (CONFIG.herName) { $("eyebrow").textContent = `For ${CONFIG.herName}  ·  2026 → 2027`; }
-    $("footNote").textContent = CONFIG.herName ? `For ${CONFIG.herName}, with love${CONFIG.myName ? ` from ${CONFIG.myName}` : ""}` : "Made with love";
+    $("footHeart").addEventListener("click", () => { Hearts.sparkle($("footHeart")); buzz(15); });
+    $("footNote").textContent = CONFIG.herName ? `For ${CONFIG.herName}, with love` : "Made with love";
     if ($("facts")) $("facts").innerHTML = `<li>${CONFIG.memories.length} moments</li><li>1 question</li>`;
     /* The password is typed here, on the first screen. The right word opens the page and starts the music. */
     const secret = String(CONFIG.password || "").trim().toLowerCase();
@@ -1072,7 +1094,7 @@ const CONFIG = {
     const box = $("letter"), L = CONFIG.letter || {}, paras = (L.paragraphs || []).filter(Boolean);
     if (!paras.length) { return; }
     box.hidden = false;
-    const sign = [L.signoff, CONFIG.myName].filter(Boolean).join(", ");
+    const sign = L.signoff;
     $("letterSheet").innerHTML = paras.map((t) => t.trim() === "---" ? `<div class="letter__rule" aria-hidden="true"><span>♡</span></div>` : `<p${/[\u0B80-\u0BFF]/.test(t) ? ' class="ta"' : ""}>${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign">${esc(sign)}</p>` : "");
     $("letterOpen").addEventListener("click", () => {
       $("letterOpen").setAttribute("aria-expanded", "true"); box.classList.add("is-open");
@@ -1227,7 +1249,7 @@ const CONFIG = {
     const show = () => {
       if (!CONFIG.voiceNote || audio) { return; }
       audio = new Audio(CONFIG.voiceNote); audio.preload = "metadata";
-      $("voiceTitle").textContent = CONFIG.myName ? `A voice note from ${CONFIG.myName}` : "A voice note for you";
+      $("voiceTitle").textContent = "A voice note for you";
       for (let i = 0; i < 32; i++) {
         const b = document.createElement("span");
         b.style.setProperty("--h", `${28 + Math.abs(Math.sin(i * 1.7) * 52 + Math.cos(i * 0.6) * 20)}%`);
@@ -1322,7 +1344,7 @@ const CONFIG = {
     const fillRect = $("fillRect"), heartEl = $("fillHeart"), hint = $("fillHint");
     $("fillOutline").setAttribute("d", HEART); $("fillLevel").setAttribute("d", HEART);
     const taps = Math.max(2, Number(CONFIG.yesTaps) || 6);
-    const cheers = ["Konjam innum... 🥰", "Innum konjam love venum", "Paadhi vandhutom ❤️", "Almost there, chellam!", "Ore oru vaati 🥹"];
+    const cheers = ["Innoru Vaati... 🥰", "Innum konjam love venum", "Pathaadhu ❤️", "Almost there!", "Orey oru vaati"];
     let filled = 0, shown = 0;
     const setFill = (to) => {
       const from = shown; shown = to;
@@ -1342,7 +1364,7 @@ const CONFIG = {
       heartEl.classList.remove("is-pulse"); void heartEl.getBoundingClientRect(); heartEl.classList.add("is-pulse");
       const r = yes.getBoundingClientRect(); Hearts.burst(r.left + r.width / 2, r.top + r.height / 2, 5, 2);
       buzz(15);
-      if (filled >= taps) { hint.textContent = "Happy New Year, my love! 🤍"; setTimeout(answer, 450); return; }
+      if (filled >= taps) { hint.textContent = "I Love you nga 🤍"; setTimeout(answer, 450); return; }
       hint.textContent = cheers[Math.min(cheers.length - 1, Math.floor((filled - 1) * cheers.length / Math.max(1, taps - 1)))];
     };
 
@@ -1350,7 +1372,6 @@ const CONFIG = {
       $("questionStage").hidden = true;
       arena.hidden = true; $("fill").hidden = true;
       $("answerText").textContent = CONFIG.finalMessage;
-      if (CONFIG.myName) { $("sig").textContent = `Forever yours, ${CONFIG.myName}`; }
       /* a button that opens WhatsApp with her reply already typed to you */
       const phone = String(CONFIG.replyNumber || "").replace(/\D/g, "");
       if (phone.length >= 8) {
