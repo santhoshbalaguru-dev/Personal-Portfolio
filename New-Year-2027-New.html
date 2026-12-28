@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Our year in moments</title>
-<meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as polaroids with a handwritten note, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that starts when the moments begin and changes when she says yes, and a voice note and fireworks after she says yes, a letter she opens, a live countdown to midnight and a playful yes-or-no question where the No button runs away and she taps Yes several times to fill a heart. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
+<meta name="claude:search" content="A romantic New Year scroll story for a partner. A vertical timeline of shared memories shown as swipeable stacks of photos with a handwritten thought under each one, or as polaroids with a handwritten note, with tap-for-hearts, typed-out secret notes and a floating previous/next memory bar, plus a days-together counter, background music that starts when the moments begin and changes when she says yes, and a voice note and fireworks after she says yes, a letter she opens and a playful yes-or-no question where the No button runs away and she taps Yes several times to fill a heart. Soft white and lavender look with purple accents, drifting sparkles and a deep purple footer. Also called a love story website or anniversary timeline.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&family=Noto+Sans+Tamil:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow column. Hero with a start button, a glowing thread carrying polaroid memories, a floating memory navigator, a music button, a midnight countdown and the question. Committed single soft-white and lavender look, with a Midnight Purple footer. */
+/* Layout: one narrow column. Hero with a start button, a glowing thread carrying polaroid memories, a floating memory navigator, a music button and the question. Committed single soft-white and lavender look, with a Midnight Purple footer. */
 
 /* ---------- 1. Tokens ---------- */
 :root {
@@ -53,7 +53,7 @@ body {
   overflow-x: hidden;
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 19; }
-main { position: relative; z-index: 1; max-width: 34rem; margin: 0 auto; overflow-x: clip; }
+main { position: relative; z-index: 1; max-width: 34rem; margin: 0 auto; }   /* no side clipping here, so card shadows fade out softly. The body already stops sideways scroll. */
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -62,6 +62,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; 
 h2 { font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.04; margin-bottom: var(--s-1); }
 .eyebrow { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--deep); margin: 0 0 var(--s-2); }
 .sub { color: var(--muted); margin: 0 0 var(--s-5); }
+.guide { margin: var(--s-3) 0 var(--s-5); padding: var(--s-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 10px 26px rgba(104, 67, 153, 0.12); }
+.guide__title { margin: 0 0 var(--s-3); font-family: var(--hand); font-size: 1.9rem; line-height: 1.1; color: var(--deep); }
+.guide ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.guide li { position: relative; padding-left: 2.2rem; line-height: 1.5; color: var(--ink); }
+.guide li::before { content: "\2661"; position: absolute; left: 0; top: 0.1rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--light); color: var(--midnight); font-size: 0.85rem; line-height: 1; }
+.guide b { color: var(--deep); font-weight: 700; }
 
 /* ---------- 3. Backdrop ---------- */
 .backdrop { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -83,7 +89,7 @@ h2 { font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.04; margin-bottom: var
   min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 0; cursor: pointer; font-weight: 700;
   transition: transform var(--dur-fast) var(--ease), background var(--dur-fast);
 }
-.btn--primary { background: linear-gradient(135deg, var(--purple), var(--light)); color: var(--on-accent); box-shadow: 0 10px 30px rgba(155, 114, 207, 0.4); }
+.btn--primary { background: linear-gradient(135deg, var(--purple), var(--light)); color: var(--on-accent); box-shadow: 0 12px 22px -10px rgba(104, 67, 153, 0.55); }
 .btn--primary:hover { transform: translateY(-2px); }
 .btn--ghost { min-height: 44px; padding: 0 1.1rem; background: none; border: 1px solid var(--line); color: var(--deep); font-weight: 500; font-size: 0.95rem; }
 .btn--ghost:hover, .btn--ghost[aria-expanded="true"] { background: var(--panel); }
@@ -99,7 +105,7 @@ h2 { font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.04; margin-bottom: var
 .gate__form { display: grid; gap: var(--s-2); width: 100%; max-width: 22rem; justify-items: stretch; }
 .gate__form[hidden] { display: none; }
 .gate__input { width: 100%; min-height: 54px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--frame); color: var(--ink); font: inherit; font-size: 1.1rem; text-align: left; letter-spacing: 0.04em; }
-.gate__input:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; border-color: var(--purple); }
+.gate__input:focus, .gate__input:focus-visible { outline: none; border-color: var(--deep); box-shadow: inset 0 0 0 1px var(--deep), 0 8px 14px -10px rgba(104, 67, 153, 0.35); }
 .gate__msg { margin: 0; min-height: 1.5em; text-align: left; padding-left: var(--s-2); color: var(--deep); font-family: var(--hand); font-size: 1.35rem; line-height: 1.2; }
 .gate__form.is-wrong { animation: shake 0.45s var(--ease); }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
@@ -166,6 +172,14 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 }
 .stack__card[aria-hidden="true"] { pointer-events: none; }
 .stack__card.is-nudging { animation: nudge 1.1s var(--ease); }
+/* Media loading states preserve the original polaroid size and colours. */
+.photo-state { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.65rem; padding: 1rem; text-align: center; color: var(--deep); font-size: 0.85rem; }
+.photo-state::before { content: ""; width: 22px; height: 22px; border: 2px solid var(--light); border-top-color: var(--purple); border-radius: 50%; animation: photo-spin .9s linear infinite; }
+.photo-state.is-error::before { content: "♡"; border: 0; width: auto; height: auto; font-size: 2rem; animation: none; }
+.photo-state button { font: inherit; color: var(--deep); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-pill); min-height: 44px; padding: 0.4rem 1rem; cursor: pointer; }
+@keyframes photo-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .photo-state::before { animation: none; } }
+.stack__card img[data-src]:not(.is-loaded) { visibility: hidden; }
 .stack__card img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
 .placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-family: var(--hand); font-size: 1.7rem; line-height: 1.1; color: var(--deep); }
 .stack__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
@@ -175,6 +189,10 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .stack__dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-width: 0; }
 .stack__dot { width: 8px; height: 8px; border-radius: var(--r-pill); background: var(--light); transition: width var(--dur-base) var(--ease), background var(--dur-base); }
 .stack__dot.is-on { width: 22px; background: var(--purple); }
+.stack__progress { flex: 1; min-width: 0; display: grid; gap: 4px; text-align: center; }
+.stack__progress-track { height: 5px; border-radius: var(--r-pill); overflow: hidden; background: var(--light); }
+.stack__progress-fill { display: block; height: 100%; border-radius: inherit; background: var(--purple); }
+.stack__progress-label { color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .stack__caption { display: grid; align-content: start; gap: 2px; padding: 0.6rem 0.4rem 0.4rem; text-align: center; }
 .stack__date { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .stack__text { margin: 0; font-family: var(--hand); font-size: 1.4rem; line-height: 1.15; color: var(--frame-ink); }
@@ -228,16 +246,12 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .letter__inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s var(--dur-slow); }
 .letter.is-open .letter__inner { visibility: visible; transition-delay: 0s; }
 .letter__sheet { margin-top: var(--s-4); padding: var(--s-5) var(--s-4); background: var(--frame); border-radius: var(--r-md); box-shadow: var(--shadow); text-align: left; border: 1px solid var(--line); }
-.letter__sheet p { white-space: pre-line; margin: 0 0 var(--s-3); font-family: var(--hand), "Noto Sans Tamil", sans-serif; font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.4; color: var(--ink); opacity: 0; transform: translateY(8px); }
-.letter.is-open .letter__sheet p { opacity: 1; transform: none; transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.45s); }
+.letter__sheet p { white-space: pre-line; margin: 0 0 var(--s-4); font-family: var(--hand), "Noto Sans Tamil", sans-serif; font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.5; color: var(--ink); }
 .letter__sheet p.ta { font-size: clamp(1.05rem, 4.5vw, 1.25rem); line-height: 1.55; }
-.letter__rule { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-4) 0; color: var(--purple); opacity: 0; }
+.letter__rule { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-4) 0; color: var(--purple); }
 .letter__rule::before, .letter__rule::after { content: ""; flex: 1; height: 1px; background: var(--light); }
-.letter.is-open .letter__rule { opacity: 1; transition: opacity var(--dur-slow) var(--ease); transition-delay: calc(0.35s + var(--i, 0) * 0.45s); }
 .letter__sheet .letter__sign { margin: var(--s-4) 0 0; text-align: right; color: var(--deep); }
 .finale { text-align: center; padding-block: var(--s-3) var(--s-6); }
-.finale .note { color: var(--muted); font-size: 0.9rem; margin: 0; }
-.finale .stats { grid-template-columns: repeat(4, 1fr); margin: var(--s-4) 0 var(--s-6); }
 .ask { color: var(--deep); font-family: var(--display); font-size: clamp(2.4rem, 11vw, 3.6rem); line-height: 1.04; margin: 0 0 var(--s-4); text-wrap: balance; }
 .ask em { color: var(--purple); }
 .fill { display: grid; justify-items: center; gap: var(--s-1); margin: 0 0 var(--s-2); }
@@ -251,11 +265,16 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
 .arena .btn { position: absolute; left: 50%; transform: translateX(-50%); }
 .arena .yes { top: 1.2rem; font-size: 1.15rem; transform: translateX(-50%) scale(var(--grow, 1)); transition: transform var(--dur-base) var(--ease); }
 .arena .no { top: 7.4rem; background: var(--panel); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; font-weight: 500; transition: left var(--dur-fast) var(--ease), top var(--dur-fast) var(--ease); }
+.question-stage { opacity: 1; transition: opacity 320ms var(--ease); }
+.question-stage.is-leaving { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .question-stage { transition: none; } }
 .answer { display: none; }
 .answer.is-shown { display: block; animation: rise 0.9s var(--ease) both; }
 .answer h2 { color: var(--deep); }
 .answer .msg { font-family: var(--hand); font-size: 1.8rem; line-height: 1.25; color: var(--deep); margin: var(--s-1) 0 var(--s-4); }
 .answer .chips { justify-content: center; margin-bottom: var(--s-4); }
+.answer .reply { margin-bottom: var(--s-2); text-decoration: none; }
+.answer .reply[hidden] { display: none; }
 .answer .sig { margin-top: var(--s-4); color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- 9b. Footer ---------- */
@@ -298,7 +317,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
   <header class="hero">
     <p class="eyebrow" id="eyebrow">2026 &rarr; 2027</p>
     <h1>Our year in <em>moments</em>🤍</h1>
-    <p class="lede">Namba Love panna aaramichadhukku aprem, Nambalooda 1st new year idhu, I want to share the moments i enjoyed, cherished and loved with you nu thonuchi , so here it is . kadaisila oru question irukku marakaama answer pannirunga, porumiyaa paarunga
+    <p class="lede">Suprise nu sonnen la adhu idhu dhaa, konjam work, Lap paathutu irudhen nu sonna appo laam idha dhaa mean pannen, unga phone ah vaangunadhum idhu olunga work aagudhaa nu check pandrathukku dhaa, headset potutu paarunga, oru vaati romba miss pandra maadri irukku nu sonnen la bus la, idha paathu dhaa. Namba Love panna aaramichadhukku aprem vara 1st new year idhu, I want to share the moments i enjoyed, cherished and loved with you nu thonuchi, so i made this for us. kadaisila oru question irukku marakaama answer pannirunga, porumiyaa paarunga and headset must.
 </p>
     <!-- <ul class="chips" id="facts"></ul> -->
     <form class="gate__form" id="beginForm" autocomplete="off">
@@ -322,7 +341,18 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
   <section id="story">
     <p class="eyebrow">Looking back</p>
     <h2>The moments that stayed</h2>
-    <p class="sub">Swipe through the photos, tap one to send a heart, and tap "the part I didn't say" to read what I kept to myself.</p>
+    <aside class="guide" aria-labelledby="guideTitle">
+      <h3 class="guide__title" id="guideTitle">Instructions for Madam</h3>
+      <ul>
+        <li><b>Left la swipe</b> panna next photo ku pogum</li>
+        <li><b>Right la swipe</b> panna previous photo ku varum</li>
+        <li><b>Photo va click</b> panna like vizhum</li>
+        <li>Oru oru moment ku keezhaiyum <b>"Naan sollama vittadhu"</b> nu oru button irukkum, adha click panni paarunga</li>
+        <li>Oru <b>letter</b> onnu irukkum keezha, adha click panna open aagum</li>
+        <li>Adhukku aprem <b>oru question</b> varum, answer pannunga, <b>No</b> kuduthu try pannunga, <b>Mudunjaa.</b></li>
+        <li>Yen kitta <b>yedhaavadhu sollanum</b> naa, Yes or No click pannadhukku aprem <b>oru button</b> varum adha click pannunga.</li>
+      </ul>
+    </aside>
     <ol class="timeline" id="timeline"></ol>
   </section>
 
@@ -342,30 +372,23 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
   </section>
 
   <section class="finale">
-    <p class="eyebrow">At midnight</p>
-    <h2 id="clockTitle">Almost 2027</h2>
-    <p class="note" id="clockNote">Midnight on 1 January 2027, your time.</p>
-    <div class="stats" id="clock">
-      <div class="stat"><b id="kD">0</b><span>days</span></div>
-      <div class="stat"><b id="kH">0</b><span>hours</span></div>
-      <div class="stat"><b id="kM">0</b><span>min</span></div>
-      <div class="stat"><b id="kS">0</b><span>sec</span></div>
-    </div>
-    <p class="ask">Will you be my <em>2027</em>?</p>
+    <div class="question-stage" id="questionStage">
+    <p class="ask">Will you be my <em>Everything ♾️ </em>?</p>
     <div class="fill" id="fill">
       <svg class="fill__heart" id="fillHeart" viewBox="0 0 24 24" aria-hidden="true">
         <defs><clipPath id="fillClip"><rect id="fillRect" x="0" y="24" width="24" height="0"/></clipPath></defs>
         <path class="fill__outline" id="fillOutline" d=""/>
         <path class="fill__level" id="fillLevel" d="" clip-path="url(#fillClip)"/>
       </svg>
-      <p class="fill__hint" id="fillHint" aria-live="polite">Tap Yes to fill the heart</p>
+      <p class="fill__hint" id="fillHint" aria-live="polite">Tap Yes to fill my heart</p>
     </div>
     <div class="arena" id="arena">
       <button class="btn btn--primary yes" id="yes" type="button">Yes</button>
       <button class="btn no" id="no" type="button">No</button>
     </div>
+    </div>
     <div class="answer" id="answer" aria-live="polite">
-      <h2>Best answer ever.</h2>
+      <h2>Nandri nga 🥰</h2>
       <p class="msg" id="answerText"></p>
       <div class="voice" id="voice" hidden>
         <button class="voice__play is-ring" id="voicePlay" type="button" aria-label="Play voice note">
@@ -378,6 +401,7 @@ h1 em { font-style: italic; color: var(--purple); background: linear-gradient(90
           <span class="voice__time" id="voiceTime">0:00</span>
         </div>
       </div>
+      <a class="btn btn--primary reply" id="reply" href="#" target="_blank" rel="noopener" hidden></a>
       <div class="sig" id="sig"></div>
     </div>
   </section>
@@ -411,14 +435,14 @@ const CONFIG = {
   herName: "Yuvani",                 // her name, shown in the opening line (leave empty to skip)
   myName: "",                  // your name, shown at the very end
   togetherSince: "2026-05-07", // example date: replace with the day you got together (YYYY-MM-DD)
-  finalMessage: "Happy New Year, my love. This is just the beginning.",
+  finalMessage: "Happy New Year, Yuvani 🤍 A great year is waiting for us, and I want to love you every day of it.",
   // Music: leave a path as "" to play nothing. Put mp3 files in an audio folder, for example "audio/story.mp3".
   music: {
     story: "audio/FirstSight.mp3",                 // starts when she scrolls into the moments, and keeps playing
-    yes: "",                   // replaces the story song the moment she taps Yes
+    yes: "audio/FirstSight.mp3",                   // replaces the story song the moment she taps Yes
     volume: 0.5                // 0 is silent, 1 is full
   },
-  voiceNote: "",               // a voice note she can play after she says yes, for example "audio/voice-note.mp3"
+  voiceNote: "audio/voice-note.aac",               // a voice note she can play after she says yes, for example "audio/voice-note.mp3"
   // A letter about how you will take care of her. Leave paragraphs empty ([]) to hide the whole section. These lines are examples.
   letter: {
     paragraphs: [
@@ -446,8 +470,12 @@ const CONFIG = {
     ],
     signoff: "Always yours, Santhosh 💋"       // your name is added after it, if you set myName
   },
+  /* ---- Her reply. After she says Yes, a button opens WhatsApp with her answer already typed to you. ---- */
+  replyNumber: "918148974874",             // your WhatsApp number with the country code, digits only, no + or spaces. India example: "919876543210". Leave "" to hide the button.
+  replyLabel: "yedhaavadhu Sollanumaa?",           // the words on the button
+  replyText: "",      // the message that is already typed when WhatsApp opens. She only has to press send.
   yesTaps: 6,                  // how many taps on Yes fill the heart before the celebration
-  noLabels: ["No", "Are you sure?", "unmaiyaavaa", "try again", "Too slow", "yes sollungulen", "Ponaapodhu, yes"],
+  noLabels: ["No", "Are you sure?", "unmaiyaavaa", "try pannu", "Too slow", "yes sollungalen plss", "Ponaapodhu, yes"],
   memories: [
     // photos is optional. Each photo has its own text: what you want to say about it.
     // Leave photos out and the moment shows as one polaroid with your one-line note written on it. The swipe hint shows on the first moment only. src: paste a data: URI, or leave "" to show a placeholder.
@@ -710,6 +738,22 @@ const CONFIG = {
     /* The password is typed here, on the first screen. The right word opens the page and starts the music. */
     const secret = String(CONFIG.password || "").trim().toLowerCase();
     const input = $("gateInput"), form = $("beginForm"), msg = $("gateMsg");
+    /* Remember only the unlocked state on this browser. Changing the story/password invalidates the remembered state. */
+    const identity = JSON.stringify([CONFIG.herName, CONFIG.togetherSince, secret]);
+    let fingerprint = 2166136261;
+    for (let i = 0; i < identity.length; i++) { fingerprint = Math.imul(fingerprint ^ identity.charCodeAt(i), 16777619); }
+    const unlockKey = `new-year-story-unlocked-v1-${(fingerprint >>> 0).toString(16)}`;
+    const rememberUnlock = () => { try { localStorage.setItem(unlockKey, "1"); } catch (e) { /* storage unavailable: normal password gate remains */ } };
+    const unlock = (firstVisit) => {
+      document.body.classList.add("is-begun"); form.hidden = true;
+      Music.begin();
+      if (firstVisit) { setTimeout(() => document.querySelector(".together").scrollIntoView({ behavior: scrollBehavior, block: "start" }), 60); }
+    };
+    const restore = () => {
+      let remembered = false;
+      try { remembered = localStorage.getItem(unlockKey) === "1"; } catch (e) { /* storage unavailable */ }
+      if (remembered) { unlock(false); }
+    };
     if (!secret) { input.hidden = true; msg.hidden = true; input.removeAttribute("placeholder"); }
     let misses = 0;
     const WRONG = ["Not quite, try again", "Hmm, that is not it", "So close, think a little more"];
@@ -722,9 +766,8 @@ const CONFIG = {
         input.select();
         return;
       }
-      document.body.classList.add("is-begun"); form.hidden = true;
-      Music.begin();
-      setTimeout(() => document.querySelector(".together").scrollIntoView({ behavior: scrollBehavior, block: "start" }), 60);
+      rememberUnlock();
+      unlock(true);
     });
     const since = new Date(`${CONFIG.togetherSince}T00:00:00`);
     const tick = () => {
@@ -741,6 +784,7 @@ const CONFIG = {
       if (!document.hidden) { tick(); timer = setInterval(tick, 1000); }
     });
     try { $("since").textContent = `together since ${since.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`; } catch (e) { /* locale unavailable */ }
+    return { restore };
   })();
 
   /* ---------- timeline ---------- */
@@ -754,7 +798,7 @@ const CONFIG = {
     const photosOf = (m) => (Array.isArray(m.photos) && m.photos.length ? m.photos : (m.photo ? [{ src: m.photo, text: "" }] : []));
 
     const photoMarkup = (ph, m, i, k) => {
-      if (ph.src) { return `<img alt="${esc(ph.alt || `${m.title}, photo ${k + 1}`)}" src="${esc(ph.src)}" draggable="false">`; }
+      if (ph.src) { return `<img alt="${esc(ph.alt || `${m.title}, photo ${k + 1}`)}" data-src="${esc(ph.src)}" decoding="async" draggable="false"><div class="photo-state"><span aria-live="polite">Loading memory...</span><button type="button" hidden>Tap to retry</button></div>`; }
       if (ph.quote) {
         const [qa, qb] = TONES[i % TONES.length];
         return `<div class="note-art" style="background:linear-gradient(145deg,${qa},${qb})"><p class="note-art__text">${esc(ph.quote)}</p><svg class="icon note-art__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></div>`;
@@ -773,10 +817,16 @@ const CONFIG = {
             ${ph.text ? `<p class="stack__text">${esc(ph.text)}</p>` : ""}
           </div>
         </div>`).join("");
+      const indicator = n > 5
+        ? `<div class="stack__progress" aria-hidden="true">
+            <div class="stack__progress-track"><span class="stack__progress-fill" style="width:${100 / n}%"></span></div>
+            <span class="stack__progress-label">1 of ${n} photos</span>
+          </div>`
+        : `<div class="stack__dots" aria-hidden="true">${photos.map((ph, k) => `<span class="stack__dot${k === 0 ? " is-on" : ""}"></span>`).join("")}</div>`;
       const bar = multi
         ? `<div class="stack__bar">
             <button class="stack__nav" type="button" data-dir="prev" aria-label="Previous photo">${chevron("M15 5l-7 7 7 7")}</button>
-            <div class="stack__dots" aria-hidden="true">${photos.map((ph, k) => `<span class="stack__dot${k === 0 ? " is-on" : ""}"></span>`).join("")}</div>
+            ${indicator}
             <button class="stack__nav" type="button" data-dir="next" aria-label="Next photo">${chevron("M9 5l7 7-7 7")}</button>
           </div>`
         : "";
@@ -791,9 +841,56 @@ const CONFIG = {
     const wireStack = (el, photos, sendHeart) => {
       const deck = el.querySelector(".stack__deck"), slides = [...el.querySelectorAll(".stack__card")];
       const dots = [...el.querySelectorAll(".stack__dot")];
+      const progressFill = el.querySelector(".stack__progress-fill"), progressLabel = el.querySelector(".stack__progress-label");
       const live = el.querySelector("[data-live]"), hint = el.querySelector(".stack__hint");
       const n = slides.length;
       let cur = 0, busy = false, used = false, gesture = null;
+      const images = slides.map((card) => {
+        const img = card.querySelector("img[data-src]");
+        if (!img) { return null; }
+        const state = card.querySelector(".photo-state"), label = state.querySelector("span"), retry = state.querySelector("button");
+        let status = "idle";
+        const load = (priority, force = false) => {
+          if (status === "loading" || status === "loaded" || (status === "error" && !force)) {
+            if (status === "loading" && priority === "high") { img.setAttribute("fetchpriority", "high"); }
+            return;
+          }
+          status = "loading"; state.hidden = false; state.classList.remove("is-error");
+          label.textContent = "Loading memory..."; retry.hidden = true;
+          img.setAttribute("fetchpriority", priority);
+          img.removeAttribute("src"); img.src = img.dataset.src;
+        };
+        img.addEventListener("load", () => { status = "loaded"; img.classList.add("is-loaded"); state.hidden = true; });
+        img.addEventListener("error", () => {
+          status = "error"; img.classList.remove("is-loaded");
+          state.hidden = false; state.classList.add("is-error"); label.textContent = "Memory couldn't load"; retry.hidden = false;
+        });
+        retry.addEventListener("click", (e) => { e.stopPropagation(); load("high", true); });
+        return { load, retry };
+      });
+      let near = false;
+      const preparePhotos = () => {
+        if (!near) { return; }
+        images[cur]?.load("high");
+        for (let offset = 1; offset < Math.min(3, n); offset++) { images[(cur + offset) % n]?.load("low"); }
+      };
+      if ("IntersectionObserver" in window) {
+        const mediaObserver = new IntersectionObserver((entries) => {
+          near = entries[0].isIntersecting;
+          preparePhotos();
+        }, { rootMargin: "300px 0px", threshold: 0 });
+        mediaObserver.observe(deck);
+      } else {
+        const check = () => {
+          const r = deck.getBoundingClientRect();
+          near = r.height > 0 && r.bottom >= -300 && r.top <= innerHeight + 300;
+          preparePhotos();
+        };
+        window.addEventListener("scroll", check, { passive: true });
+        window.addEventListener("resize", check);
+        document.addEventListener("submit", () => requestAnimationFrame(check));
+        requestAnimationFrame(check);
+      }
 
       const paint = (announce) => {
         slides.forEach((c, k) => {
@@ -801,8 +898,15 @@ const CONFIG = {
           c.style.setProperty("--d", d);
           c.style.setProperty("--o", d <= 2 ? 1 : 0);
           c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+          if (images[k]) { images[k].retry.tabIndex = d === 0 ? 0 : -1; }
         });
+        if (announce) { near = true; }
+        preparePhotos();
         dots.forEach((x, k) => x.classList.toggle("is-on", k === cur));
+        if (progressFill && progressLabel) {
+          progressFill.style.width = `${(cur + 1) / n * 100}%`;
+          progressLabel.textContent = `${cur + 1} of ${n} photos`;
+        }
         if (announce) {
           if (live) { live.textContent = `Photo ${cur + 1} of ${n}. ${photos[cur].text || ""}`; }
         }
@@ -850,7 +954,7 @@ const CONFIG = {
       };
 
       deck.addEventListener("pointerdown", (e) => {
-        if (busy || gesture || (e.pointerType === "mouse" && e.button !== 0)) { return; }
+        if (e.target.closest(".photo-state button") || busy || gesture || (e.pointerType === "mouse" && e.button !== 0)) { return; }
         if (!used) { reveal(); }
         gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false };
         try { deck.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
@@ -880,6 +984,7 @@ const CONFIG = {
       deck.addEventListener("pointercancel", (e) => release(e, true));
 
       deck.addEventListener("keydown", (e) => {
+        if (e.target.closest(".photo-state button")) { return; }
         if (e.key === "ArrowRight") { e.preventDefault(); fling(-1); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
         else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const r = deck.getBoundingClientRect(); sendHeart(r.left + r.width / 2, r.top + r.height / 3); }
@@ -928,7 +1033,7 @@ const CONFIG = {
       el.className = "memory";
       const heading = `<h3>${esc(m.title)}</h3>${noPhoto ? "" : `<p class="memory__line">${esc(m.line)}</p>`}`;
       const tail = `
-        <button class="btn btn--ghost" type="button" aria-expanded="false">Sollama vittadhu</button>
+        <button class="btn btn--ghost" type="button" aria-expanded="false"> Naan Sollama vittadhu</button>
         <div class="secret"><div class="secret__body"><p class="secret__text">
           <span class="sr">${esc(m.secret)}</span><span class="secret__typed" aria-hidden="true"></span><span class="secret__ghost" aria-hidden="true">${esc(m.secret)}</span>
         </p></div></div>`;
@@ -968,7 +1073,7 @@ const CONFIG = {
     if (!paras.length) { return; }
     box.hidden = false;
     const sign = [L.signoff, CONFIG.myName].filter(Boolean).join(", ");
-    $("letterSheet").innerHTML = paras.map((t, k) => t.trim() === "---" ? `<div class="letter__rule" style="--i:${k}" aria-hidden="true"><span>♡</span></div>` : `<p${/[\u0B80-\u0BFF]/.test(t) ? ' class="ta"' : ""} style="--i:${k}">${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign" style="--i:${paras.length}">${esc(sign)}</p>` : "");
+    $("letterSheet").innerHTML = paras.map((t) => t.trim() === "---" ? `<div class="letter__rule" aria-hidden="true"><span>♡</span></div>` : `<p${/[\u0B80-\u0BFF]/.test(t) ? ' class="ta"' : ""}>${esc(t)}</p>`).join("") + (sign ? `<p class="letter__sign">${esc(sign)}</p>` : "");
     $("letterOpen").addEventListener("click", () => {
       $("letterOpen").setAttribute("aria-expanded", "true"); box.classList.add("is-open");
       Hearts.sparkle($("letterOpen")); buzz(20);
@@ -984,6 +1089,7 @@ const CONFIG = {
     const has = Boolean(storySong || yesSong);
     const btn = $("music"), tracks = new Map(), storyEl = $("story");
     let ctx = null, master = null, started = false, muted = false, current = null, wanted = "", ducked = false, reached = false, said = false;
+    let failed = "";
 
     const ensureContext = () => {
       if (ctx) { return true; }
@@ -999,6 +1105,7 @@ const CONFIG = {
       if (ensureContext()) {
         try { t.gain = ctx.createGain(); t.gain.gain.value = 0; ctx.createMediaElementSource(el).connect(t.gain); t.gain.connect(master); } catch (e) { t.gain = null; }
       }
+      el.addEventListener("error", () => { if (current === src) { fail(src); } });
       tracks.set(src, t);
       return t;
     };
@@ -1009,6 +1116,10 @@ const CONFIG = {
         g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + secs);
       } else { t.el.volume = Math.max(0, Math.min(1, to)); }   /* phones that cannot fade just switch */
     };
+    const fail = (src) => {
+      if (current !== src) { return; }
+      failed = src; current = null; started = false; disarm(); refresh();
+    };
     const play = (src) => {
       if (!started || muted || (src || null) === current) { return; }
       const prev = current ? tracks.get(current) : null;
@@ -1016,12 +1127,15 @@ const CONFIG = {
       if (prev) { setLevel(prev, 0, 1.2); setTimeout(() => { if (current !== prev.src) { prev.el.pause(); } }, 1300); }
       if (current) {
         const next = getTrack(current);
-        if (ctx && ctx.state === "suspended") { ctx.resume(); }
+        if (next.el.error) { next.el.load(); }
+        if (ctx && ctx.state === "suspended") { ctx.resume().catch(() => {}); }
         const tried = next.el.play();
         if (tried && tried.then) {
           tried.then(() => { disarm(); }).catch((err) => {
             /* the browser blocked it (no tap yet): wait for her next tap or key and try again */
-            if (err && err.name === "NotAllowedError" && current === next.src) { current = null; started = false; refresh(); arm(); }
+            if (current !== next.src) { return; }
+            if (err && err.name === "NotAllowedError") { current = null; started = false; refresh(); arm(); }
+            else { fail(next.src); }
           });
         }
         setLevel(next, target(), 1.2);
@@ -1029,11 +1143,12 @@ const CONFIG = {
     };
     const refresh = () => {
       btn.classList.toggle("is-off", !started || muted);
-      btn.classList.toggle("is-waiting", !started);
+      btn.classList.toggle("is-waiting", !started && !failed);
       btn.setAttribute("aria-pressed", String(started && !muted));
-      btn.setAttribute("aria-label", started && !muted ? "Mute music" : "Play music");
+      const label = failed ? "Music unavailable — tap to retry" : started && !muted ? "Mute music" : "Play music";
+      btn.setAttribute("aria-label", label); btn.title = label;
     };
-    const onFirst = (e) => { if (e.target && e.target.closest && e.target.closest("#music")) { return; } start(); };
+    const onFirst = (e) => { if (failed || (e.target && e.target.closest && e.target.closest("#music"))) { return; } start(); };
     const events = ["pointerup", "touchend", "click", "keydown"];
     let armed = false;
     const arm = () => { if (!armed) { armed = true; events.forEach((n) => document.addEventListener(n, onFirst)); } };
@@ -1049,7 +1164,7 @@ const CONFIG = {
     const start = () => {
       if (!has || started) { return; }
       started = true;
-      ensureContext(); if (ctx && ctx.state === "suspended") { ctx.resume(); }
+      ensureContext(); if (ctx && ctx.state === "suspended") { ctx.resume().catch(() => {}); }
       refresh(); play(wanted);
       if (!wanted) { disarm(); [storySong, yesSong].forEach(prime); }
     };
@@ -1066,7 +1181,11 @@ const CONFIG = {
       if (!has || !document.body.classList.contains("is-begun")) { return; }
       if (!reached && storyEl.getBoundingClientRect().top < window.innerHeight * 0.55) { reached = true; if (!started) { start(); } }
       const src = choose();
-      if (src !== wanted) { wanted = src; play(wanted); }
+      if (src !== wanted) {
+        wanted = src;
+        if (failed && failed !== src) { failed = ""; start(); }
+        play(wanted);
+      }
     };
     const yes = () => { said = true; update(); };
     /* Begin: the page is revealed and the first song starts right away */
@@ -1078,11 +1197,11 @@ const CONFIG = {
       btn.hidden = false; refresh();
       const chip = document.createElement("li"); chip.textContent = "best with sound";
       const list = $("facts"); if (list) list.insertBefore(chip, list.lastElementChild);
-      btn.addEventListener("click", () => { if (!started) { start(); } else { setMuted(!muted); } });
+      btn.addEventListener("click", () => { if (!started) { failed = ""; start(); } else { setMuted(!muted); } });
       arm();
       document.addEventListener("visibilitychange", () => {
         if (!ctx) { return; }
-        if (document.hidden) { ctx.suspend(); } else if (started && !muted) { ctx.resume(); }
+        if (document.hidden) { ctx.suspend().catch(() => {}); } else if (started && !muted) { ctx.resume().catch(() => {}); }
       });
     }
     return { start, update, duck, yes, begin };
@@ -1091,10 +1210,11 @@ const CONFIG = {
   /* ---------- voice note ---------- */
   const Voice = (() => {
     const box = $("voice"), playBtn = $("voicePlay"), wave = $("voiceWave"), time = $("voiceTime");
-    let audio = null; const bars = [];
+    let audio = null, voiceFailed = false; const bars = [];
     const fmt = (t) => `${Math.floor(t / 60)}:${pad(Math.floor(t % 60))}`;
     const paint = () => {
-      const dur = audio.duration || 0, p = dur ? audio.currentTime / dur : 0;
+      if (voiceFailed) { return; }
+      const dur = Number.isFinite(audio.duration) ? audio.duration : 0, p = dur ? audio.currentTime / dur : 0;
       bars.forEach((b, i) => b.classList.toggle("is-played", (i + 0.5) / bars.length <= p));
       time.textContent = dur ? `${fmt(audio.currentTime)} / ${fmt(dur)}` : fmt(audio.currentTime);
       wave.setAttribute("aria-valuenow", String(Math.round(p * 100)));
@@ -1118,10 +1238,26 @@ const CONFIG = {
       audio.addEventListener("play", () => setPlaying(true));
       audio.addEventListener("pause", () => setPlaying(false));
       audio.addEventListener("ended", () => { audio.currentTime = 0; setPlaying(false); paint(); });
-      audio.addEventListener("error", () => { box.hidden = true; });   /* a missing file should never show a broken player */
+      const voiceError = () => {
+        voiceFailed = true; setPlaying(false);
+        time.textContent = "Voice note unavailable — tap to retry";
+        playBtn.setAttribute("aria-label", "Retry voice note");
+      };
+      audio.addEventListener("error", voiceError);
+      audio.addEventListener("playing", () => { voiceFailed = false; paint(); });
       box.hidden = false; paint();
     };
-    playBtn.addEventListener("click", () => { if (audio) { if (audio.paused) { audio.play().catch(() => { /* blocked */ }); } else { audio.pause(); } } });
+    playBtn.addEventListener("click", () => {
+      if (!audio) { return; }
+      if (audio.paused || voiceFailed) {
+        if (voiceFailed) { voiceFailed = false; audio.load(); }
+        audio.play().catch(() => {
+          voiceFailed = true; setPlaying(false);
+          time.textContent = "Voice note unavailable — tap to retry";
+          playBtn.setAttribute("aria-label", "Retry voice note");
+        });
+      } else { audio.pause(); }
+    });
     wave.addEventListener("click", (e) => {
       if (!audio || !audio.duration) { return; }
       const r = wave.getBoundingClientRect();
@@ -1162,32 +1298,14 @@ const CONFIG = {
     return { update };
   })();
 
-  /* ---------- countdown ---------- */
-  (() => {
-    const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
-    const tick = () => {
-      const left = target - Date.now();
-      if (left <= 0) {
-        $("clockTitle").textContent = "Happy New Year"; $("clock").hidden = true;
-        $("clockNote").textContent = "It is 2027. The question is still open."; return;
-      }
-      const s = Math.floor(left / 1000);
-      $("kD").textContent = Math.floor(s / 86400);
-      $("kH").textContent = pad(Math.floor(s % 86400 / 3600));
-      $("kM").textContent = pad(Math.floor(s % 3600 / 60));
-      $("kS").textContent = pad(s % 60);
-    };
-    tick(); setInterval(tick, 1000);
-  })();
-
   /* ---------- the question ---------- */
   (() => {
     const arena = $("arena"), yes = $("yes"), no = $("no"), last = CONFIG.noLabels.length - 1;
-    let dodges = 0, lastDodge = 0;
+    let dodges = 0, lastDodge = 0, answering = false;
 
     const dodge = () => {
       const now = Date.now();
-      if (dodges >= last || now - lastDodge < 350) { return; }
+      if (answering || dodges >= last || now - lastDodge < 350) { return; }
       lastDodge = now; dodges++;
       no.textContent = CONFIG.noLabels[Math.min(dodges, last)];
       yes.style.setProperty("--grow", Math.min(1.45, 1 + dodges * 0.08));
@@ -1204,7 +1322,7 @@ const CONFIG = {
     const fillRect = $("fillRect"), heartEl = $("fillHeart"), hint = $("fillHint");
     $("fillOutline").setAttribute("d", HEART); $("fillLevel").setAttribute("d", HEART);
     const taps = Math.max(2, Number(CONFIG.yesTaps) || 6);
-    const cheers = ["Again, a little more", "Keep going", "More love", "Almost there", "One more, my love"];
+    const cheers = ["Konjam innum... 🥰", "Innum konjam love venum", "Paadhi vandhutom ❤️", "Almost there, chellam!", "Ore oru vaati 🥹"];
     let filled = 0, shown = 0;
     const setFill = (to) => {
       const from = shown; shown = to;
@@ -1218,24 +1336,42 @@ const CONFIG = {
       requestAnimationFrame(step);
     };
     const fillStep = () => {
-      if (arena.hidden) { return; }
+      if (answering || arena.hidden || filled >= taps) { return; }
       filled++;
       setFill(Math.min(1, filled / taps));
       heartEl.classList.remove("is-pulse"); void heartEl.getBoundingClientRect(); heartEl.classList.add("is-pulse");
       const r = yes.getBoundingClientRect(); Hearts.burst(r.left + r.width / 2, r.top + r.height / 2, 5, 2);
       buzz(15);
-      if (filled >= taps) { setTimeout(answer, 450); return; }
-      hint.textContent = cheers[Math.min(cheers.length - 1, Math.floor((filled / taps) * cheers.length))];
+      if (filled >= taps) { hint.textContent = "Happy New Year, my love! 🤍"; setTimeout(answer, 450); return; }
+      hint.textContent = cheers[Math.min(cheers.length - 1, Math.floor((filled - 1) * cheers.length / Math.max(1, taps - 1)))];
     };
 
-    const answer = () => {
-      if (arena.hidden) { return; }
+    const revealAnswer = () => {
+      $("questionStage").hidden = true;
       arena.hidden = true; $("fill").hidden = true;
       $("answerText").textContent = CONFIG.finalMessage;
       if (CONFIG.myName) { $("sig").textContent = `Forever yours, ${CONFIG.myName}`; }
+      /* a button that opens WhatsApp with her reply already typed to you */
+      const phone = String(CONFIG.replyNumber || "").replace(/\D/g, "");
+      if (phone.length >= 8) {
+        const link = $("reply");
+        link.textContent = CONFIG.replyLabel || "Tell me yourself";
+        link.href = `https://wa.me/${phone}${CONFIG.replyText ? `?text=${encodeURIComponent(CONFIG.replyText)}` : ""}`;
+        link.hidden = false;
+      }
       $("answer").classList.add("is-shown");
       $("answer").scrollIntoView({ behavior: scrollBehavior, block: "center" });
       Hearts.celebrate(); Show.finale(); Music.yes(); Voice.show(); buzz([30, 40, 30]);
+    };
+
+    const answer = () => {
+      if (answering || arena.hidden) { return; }
+      answering = true;
+      const question = $("questionStage");
+      yes.disabled = true; no.disabled = true;
+      if (reduce) { revealAnswer(); return; }
+      question.classList.add("is-leaving");
+      setTimeout(revealAnswer, 320);
     };
 
     no.addEventListener("pointerdown", (e) => { if (!reduce && dodges < last) { e.preventDefault(); dodge(); } });
@@ -1243,6 +1379,9 @@ const CONFIG = {
     no.addEventListener("click", () => { if (dodges < last) { dodge(); } else { answer(); } });
     yes.addEventListener("click", fillStep);
   })();
+
+  /* Restore only after all story and music modules are ready. */
+  Header.restore();
 
   /* ---------- scroll: one rAF-throttled handler ---------- */
   (() => {
